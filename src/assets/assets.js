@@ -115,6 +115,87 @@ export const projectCategories = [
 ];
 
 export const projects = [
+
+  //Ape Baas
+  {
+    id: "ape-bass",
+    title: "Home Services Marketplace Mobile App (Ape Bass)",
+    description: "A full-featured mobile marketplace that connects customers with skilled home service providers, enabling service discovery, bookings, job management, messaging, reviews, and provider profiles.",
+    longDescription: "Ape Bass is a Sri Lankan home services marketplace mobile application built with Flutter to connect customers with skilled service providers such as electricians, plumbers, carpenters, and other home-service professionals. The platform provides dedicated experiences for both Customers and Service Providers. Customers can explore service categories, discover providers, view profiles and ratings, submit service requests, manage bookings, communicate through in-app messaging, and leave reviews. Service Providers can complete professional onboarding, submit verification details, manage incoming job requests, accept and complete jobs, and maintain their profiles and portfolios. The application integrates with a RESTful backend API for core platform functionality, Firebase Cloud Messaging for push notifications, and SharedPreferences for local session and user data management.",
+    image: projectImg2,
+    tech: [
+      "Flutter",
+      "Dart",
+      "REST API",
+      "Firebase Cloud Messaging",
+      "SharedPreferences",
+      "Google Fonts",
+      "Image Picker",
+      "Image Cropper"
+    ],
+    category: ["Mobile Application"],
+    displayCategory: "Home Services",
+    role: "Mobile App Developer",
+    duration: "2026",
+    features: [
+      "Dual-role system for Customers and Service Providers",
+      "Secure registration and login",
+      "Provider onboarding and verification",
+      "Service category browsing and provider discovery",
+      "Provider profiles with ratings and portfolios",
+      "Online service booking and request management",
+      "Customer booking history and tracking",
+      "Provider dashboard and job management",
+      "In-app customer-provider messaging",
+      "Reviews and rating system",
+      "Provider profile and portfolio management",
+      "Firebase push notifications",
+      "Persistent user sessions",
+      "Modern and responsive Flutter UI"
+    ],
+    highlights: "Designed and developed a complete two-sided home services marketplace mobile application using Flutter and Dart, integrating REST APIs, role-based customer and provider workflows, service discovery, booking management, job tracking, in-app messaging, reviews, provider verification, portfolio management, and Firebase push notifications.",
+    demo: "https://ape-bass-portfolio.vercel.app/",
+    code: ""
+  },
+
+  //AriCare LK
+  {
+    id: "agricare-lk",
+    title: "AI Plant Disease Detection App (AgriCare LK)",
+    description: "An AI-powered mobile application that helps Sri Lankan farmers identify plant diseases from images and provides localized Sinhala treatment recommendations.",
+    longDescription: "AgriCare LK is a full-stack AI-powered mobile application designed to help Sri Lankan farmers quickly identify plant diseases using image-based diagnosis. The application allows users to capture or upload photos of affected plants and uses trained TensorFlow/Keras deep learning models to predict diseases in Tomato, Chili, and Brinjal crops. The system combines AI predictions with a SQL Server database to provide Sinhala-language symptoms, treatment recommendations, and agricultural guidance through an easy-to-use Flutter mobile interface.",
+    image: projectImg1,
+    tech: [
+      "Flutter",
+      "Dart",
+      "Node.js",
+      "Express.js",
+      "Python",
+      "TensorFlow",
+      "Keras",
+      "OpenCV",
+      "Microsoft SQL Server"
+    ],
+    category: ["Mobile Application"],
+    displayCategory: "AI Agriculture",
+    role: "Full-Stack Developer",
+    duration: "2026",
+    features: [
+      "AI-powered plant disease detection from captured or uploaded images",
+      "Disease classification for Tomato, Chili, and Brinjal crops",
+      "Confidence score for AI-based disease predictions",
+      "Sinhala-language symptoms and treatment recommendations",
+      "Agricultural tips and disease information for farmers",
+      "REST API connecting the Flutter app, AI models, and database",
+      "SQL Server database for disease and treatment information",
+      "Modern and user-friendly Flutter mobile interface"
+    ],
+    highlights: "Developed a complete AI-powered agriculture solution by integrating Flutter, Node.js, Python, TensorFlow/Keras, and SQL Server to provide image-based plant disease detection and localized Sinhala treatment guidance for Sri Lankan farmers.",
+    demo: "",
+    code: "https://github.com/umindudinal/AgriCare-LK.git"
+  },
+
+  //Guide Lanka
   {
     id: "guide-lanka",
     title: "Smart Wildlife Safari Management System (GuideLanka)",
@@ -172,81 +253,87 @@ export const projects = [
     demo: "https://guide-lanka-tourist.vercel.app/",
     code: "https://github.com/umindudinal/GuideLanka-System.git"
   },
+
+  //SEM System
   {
-    id: "ape-bass",
-    title: "Home Services Marketplace Mobile App (Ape Bass)",
-    description: "A full-featured mobile marketplace that connects customers with skilled home service providers, enabling service discovery, bookings, job management, messaging, reviews, and provider profiles.",
-    longDescription: "Ape Bass is a Sri Lankan home services marketplace mobile application built with Flutter to connect customers with skilled service providers such as electricians, plumbers, carpenters, and other home-service professionals. The platform provides dedicated experiences for both Customers and Service Providers. Customers can explore service categories, discover providers, view profiles and ratings, submit service requests, manage bookings, communicate through in-app messaging, and leave reviews. Service Providers can complete professional onboarding, submit verification details, manage incoming job requests, accept and complete jobs, and maintain their profiles and portfolios. The application integrates with a RESTful backend API for core platform functionality, Firebase Cloud Messaging for push notifications, and SharedPreferences for local session and user data management.",
-    image: projectImg2,
+    id: "student-event-management",
+    title: "ITUM Student Event Management System",
+    description: "A full-stack web application that enables ITUM students to discover and register for campus events while providing administrators with tools to manage events, users, and registrations.",
+    longDescription: "The ITUM Student Event Management System is a web-based platform developed to simplify the management of university events and student registrations. Students can create accounts, browse upcoming events, view event details, and register using unique event codes. Administrators have access to a role-based dashboard where they can create, update, and delete events, upload event images, manage student accounts, and monitor all event registrations. The system uses PHP sessions and prepared statements for backend processing with MySQL as the database.",
+    image: projectImg6,
     tech: [
-      "Flutter",
-      "Dart",
-      "REST API",
-      "Firebase Cloud Messaging",
-      "SharedPreferences",
-      "Google Fonts",
-      "Image Picker",
-      "Image Cropper"
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "PHP",
+      "MySQL",
+      "Font Awesome",
+      "XAMPP"
     ],
-    category: ["Mobile Application"],
-    displayCategory: "Home Services",
-    role: "Mobile App Developer",
-    duration: "2026",
-    features: [
-      "Dual-role system for Customers and Service Providers",
-      "Secure registration and login",
-      "Provider onboarding and verification",
-      "Service category browsing and provider discovery",
-      "Provider profiles with ratings and portfolios",
-      "Online service booking and request management",
-      "Customer booking history and tracking",
-      "Provider dashboard and job management",
-      "In-app customer-provider messaging",
-      "Reviews and rating system",
-      "Provider profile and portfolio management",
-      "Firebase push notifications",
-      "Persistent user sessions",
-      "Modern and responsive Flutter UI"
-    ],
-    highlights: "Designed and developed a complete two-sided home services marketplace mobile application using Flutter and Dart, integrating REST APIs, role-based customer and provider workflows, service discovery, booking management, job tracking, in-app messaging, reviews, provider verification, portfolio management, and Firebase push notifications.",
-    demo: "https://ape-bass-portfolio.vercel.app/",
-    code: ""
-  },
-  {
-    id: "agricare-lk",
-    title: "AI Plant Disease Detection App (AgriCare LK)",
-    description: "An AI-powered mobile application that helps Sri Lankan farmers identify plant diseases from images and provides localized Sinhala treatment recommendations.",
-    longDescription: "AgriCare LK is a full-stack AI-powered mobile application designed to help Sri Lankan farmers quickly identify plant diseases using image-based diagnosis. The application allows users to capture or upload photos of affected plants and uses trained TensorFlow/Keras deep learning models to predict diseases in Tomato, Chili, and Brinjal crops. The system combines AI predictions with a SQL Server database to provide Sinhala-language symptoms, treatment recommendations, and agricultural guidance through an easy-to-use Flutter mobile interface.",
-    image: projectImg1,
-    tech: [
-      "Flutter",
-      "Dart",
-      "Node.js",
-      "Express.js",
-      "Python",
-      "TensorFlow",
-      "Keras",
-      "OpenCV",
-      "Microsoft SQL Server"
-    ],
-    category: ["Mobile Application"],
-    displayCategory: "AI Agriculture",
+    category: ["Full Stack Application"],
+    displayCategory: "Campus Events",
     role: "Full-Stack Developer",
-    duration: "2026",
+    duration: "2025",
     features: [
-      "AI-powered plant disease detection from captured or uploaded images",
-      "Disease classification for Tomato, Chili, and Brinjal crops",
-      "Confidence score for AI-based disease predictions",
-      "Sinhala-language symptoms and treatment recommendations",
-      "Agricultural tips and disease information for farmers",
-      "REST API connecting the Flutter app, AI models, and database",
-      "SQL Server database for disease and treatment information",
-      "Modern and user-friendly Flutter mobile interface"
+      "Student registration and session-based login system",
+      "Browse upcoming and available campus events",
+      "Event registration using unique event codes",
+      "Duplicate event registration prevention",
+      "Personal student profile management",
+      "Role-based admin dashboard",
+      "Create, edit, and delete events",
+      "Event image upload and management",
+      "Student and admin user management",
+      "View and manage all event registrations",
+      "Responsive user interface for different screen sizes",
+      "MySQL database with structured event, user, and registration tables",
+      "Secure password hashing and prepared SQL statements"
     ],
-    highlights: "Developed a complete AI-powered agriculture solution by integrating Flutter, Node.js, Python, TensorFlow/Keras, and SQL Server to provide image-based plant disease detection and localized Sinhala treatment guidance for Sri Lankan farmers.",
+    highlights: "Designed and developed a complete university event management platform with student authentication, event registration, role-based administration, image management, and MySQL database integration using PHP, JavaScript, HTML5, and CSS3.",
     demo: "",
-    code: "https://github.com/umindudinal/AgriCare-LK.git"
+    code: "https://github.com/umindudinal/Student-Event-Management-System-ITUM.git"
   },
+
+  //E-Commerce Backend
+  {
+    id: "ecommerce-backend",
+    title: "E-Commerce Backend System",
+    description: "A RESTful e-commerce backend API built with Spring Boot, providing user management, product management, shopping cart functionality, and order checkout using MySQL.",
+    longDescription: "The E-Commerce Backend System is a scalable RESTful API developed with Spring Boot for managing the core backend operations of an online shopping platform. The system provides APIs for user management, product catalog management, shopping carts, and order processing. It follows a layered architecture using Controllers, Services, Repositories, and Models, with Spring Data JPA and Hibernate handling database operations. The application also includes request validation, custom exception handling, stock tracking, cart management, and order checkout functionality.",
+    image: projectImg4,
+    tech: [
+      "Java 21",
+      "Spring Boot 3",
+      "Spring Web",
+      "Spring Data JPA",
+      "Hibernate",
+      "MySQL",
+      "Maven",
+      "Lombok"
+    ],
+    category: ["Backend API"],
+    displayCategory: "E-Commerce API",
+    role: "Backend Developer",
+    duration: "2025",
+    features: [
+      "RESTful API for complete e-commerce backend operations",
+      "User account creation, retrieval, and deletion with email validation",
+      "Product management with stock quantity tracking",
+      "Shopping cart management with add, view, and remove operations",
+      "Order checkout system with automatic order and order-item creation",
+      "Order history retrieval for users",
+      "Request validation using Spring Validation",
+      "Custom exception handling for missing resources",
+      "Layered architecture using Controller, Service, Repository, and Model layers",
+      "MySQL database integration using Spring Data JPA and Hibernate",
+      "Automatic database table creation and updates with Hibernate"
+    ],
+    highlights: "Designed and developed a complete e-commerce backend using Spring Boot 3, Java 21, Spring Data JPA, and MySQL, implementing RESTful APIs, business logic, database relationships, validation, cart management, and order processing.",
+    demo: "",
+    code: "https://github.com/umindudinal/E-Commerce-Backend-System-using-Spring-Boot.git"
+  },
+
+  //ANPR System
   {
     id: "automated-gate-anpr",
     title: "Automated Gate ANPR Security & Access Control System",
@@ -286,43 +373,9 @@ export const projects = [
     demo: "",
     code: "https://github.com/umindudinal/Automated-Gate-ANPR-Security-Access-Control-System.git"
   },
-  {
-    id: "ecommerce-backend",
-    title: "E-Commerce Backend System",
-    description: "A RESTful e-commerce backend API built with Spring Boot, providing user management, product management, shopping cart functionality, and order checkout using MySQL.",
-    longDescription: "The E-Commerce Backend System is a scalable RESTful API developed with Spring Boot for managing the core backend operations of an online shopping platform. The system provides APIs for user management, product catalog management, shopping carts, and order processing. It follows a layered architecture using Controllers, Services, Repositories, and Models, with Spring Data JPA and Hibernate handling database operations. The application also includes request validation, custom exception handling, stock tracking, cart management, and order checkout functionality.",
-    image: projectImg4,
-    tech: [
-      "Java 21",
-      "Spring Boot 3",
-      "Spring Web",
-      "Spring Data JPA",
-      "Hibernate",
-      "MySQL",
-      "Maven",
-      "Lombok"
-    ],
-    category: ["Backend API"],
-    displayCategory: "E-Commerce API",
-    role: "Backend Developer",
-    duration: "2025",
-    features: [
-      "RESTful API for complete e-commerce backend operations",
-      "User account creation, retrieval, and deletion with email validation",
-      "Product management with stock quantity tracking",
-      "Shopping cart management with add, view, and remove operations",
-      "Order checkout system with automatic order and order-item creation",
-      "Order history retrieval for users",
-      "Request validation using Spring Validation",
-      "Custom exception handling for missing resources",
-      "Layered architecture using Controller, Service, Repository, and Model layers",
-      "MySQL database integration using Spring Data JPA and Hibernate",
-      "Automatic database table creation and updates with Hibernate"
-    ],
-    highlights: "Designed and developed a complete e-commerce backend using Spring Boot 3, Java 21, Spring Data JPA, and MySQL, implementing RESTful APIs, business logic, database relationships, validation, cart management, and order processing.",
-    demo: "",
-    code: "https://github.com/umindudinal/E-Commerce-Backend-System-using-Spring-Boot.git"
-  },
+
+  
+  //LMS System
   {
     id: "library-management-system",
     title: "Library Management System (Sarasavi Library System)",
@@ -359,227 +412,8 @@ export const projects = [
     demo: "",
     code: "https://github.com/umindudinal/Library-Management-System-using-C-Sharp.git"
   },
-  {
-    id: "student-event-management",
-    title: "ITUM Student Event Management System",
-    description: "A full-stack web application that enables ITUM students to discover and register for campus events while providing administrators with tools to manage events, users, and registrations.",
-    longDescription: "The ITUM Student Event Management System is a web-based platform developed to simplify the management of university events and student registrations. Students can create accounts, browse upcoming events, view event details, and register using unique event codes. Administrators have access to a role-based dashboard where they can create, update, and delete events, upload event images, manage student accounts, and monitor all event registrations. The system uses PHP sessions and prepared statements for backend processing with MySQL as the database.",
-    image: projectImg6,
-    tech: [
-      "HTML5",
-      "CSS3",
-      "JavaScript",
-      "PHP",
-      "MySQL",
-      "Font Awesome",
-      "XAMPP"
-    ],
-    category: ["Full Stack Application"],
-    displayCategory: "Campus Events",
-    role: "Full-Stack Developer",
-    duration: "2025",
-    features: [
-      "Student registration and session-based login system",
-      "Browse upcoming and available campus events",
-      "Event registration using unique event codes",
-      "Duplicate event registration prevention",
-      "Personal student profile management",
-      "Role-based admin dashboard",
-      "Create, edit, and delete events",
-      "Event image upload and management",
-      "Student and admin user management",
-      "View and manage all event registrations",
-      "Responsive user interface for different screen sizes",
-      "MySQL database with structured event, user, and registration tables",
-      "Secure password hashing and prepared SQL statements"
-    ],
-    highlights: "Designed and developed a complete university event management platform with student authentication, event registration, role-based administration, image management, and MySQL database integration using PHP, JavaScript, HTML5, and CSS3.",
-    demo: "",
-    code: "https://github.com/umindudinal/Student-Event-Management-System-ITUM.git"
-  },
-  {
-    id: "smart-home-automation",
-    title: "Smart Home Automation System",
-    description: "An embedded smart home automation system built with an ATmega32 microcontroller that automatically controls temperature, lighting, and gas safety using real-time sensor data.",
-    longDescription: "Smart Home Automation System is an embedded automation project developed using Embedded C and an ATmega32 AVR microcontroller. The system continuously monitors temperature, ambient light, and smoke/gas levels through analog sensors and automatically controls a fan, heater, lamp, and safety buzzer according to predefined conditions. A 16x2 LCD provides real-time temperature and system-status feedback, while the complete circuit can be designed and tested using Proteus simulation before physical deployment.",
-    image: projectImg7,
-    tech: [
-      "Embedded C",
-      "ATmega32",
-      "AVR-GCC",
-      "Atmel Studio 7",
-      "Proteus Design Suite",
-      "ADC",
-      "LDR Sensor",
-      "Smoke/Gas Sensor",
-      "Relay Module",
-      "16x2 LCD"
-    ],
-    category: ["Embedded & IoT"],
-    displayCategory: "Home Automation",
-    role: "Embedded Systems Developer",
-    duration: "2026",
-    features: [
-      "Automatic temperature monitoring and control",
-      "Fan activation when temperature exceeds the defined threshold",
-      "Automatic heater control for low-temperature conditions",
-      "LDR-based automatic lighting control",
-      "Real-time smoke and gas detection with safety alarm",
-      "Live temperature and system-status display on a 16x2 LCD",
-      "ADC-based analog sensor data acquisition",
-      "Four relay-controlled outputs for heater, fan, lamp, and buzzer",
-      "Fully autonomous control loop without manual intervention",
-      "Complete Proteus circuit simulation for testing and validation",
-      "Configurable temperature, light, and smoke threshold values"
-    ],
-    highlights: "Designed and developed an autonomous embedded home automation controller using ATmega32 and Embedded C, integrating temperature, light, and gas sensors with relay-controlled appliances and real-time LCD monitoring.",
-    demo: "",
-    code: "https://github.com/umindudinal/Smart-Home-Automation-System.git"
-  },
-  {
-    id: "go-ceylon",
-    title: "Tourist Web Application (GoCeylon)",
-    description: "A modern and responsive Sri Lanka tourism web application that helps travelers explore destinations, tour packages, and travel services through an engaging and user-friendly interface.",
-    longDescription: "GoCeylon is a modern front-end tourism platform designed to showcase the beauty of Sri Lanka and help travelers discover popular destinations, curated tour packages, and travel services. The application features an immersive hero section, destination highlights, detailed tour packages, trust-building features, smooth navigation, and scroll-based animations. Built with React 19, Tailwind CSS 4, and Vite, the application delivers a fast, responsive, and visually engaging experience across desktop and mobile devices.",
-    image: projectImg8,
-    tech: [
-      "JavaScript",
-      "React 19",
-      "Tailwind CSS 4",
-      "Vite 7",
-      "AOS",
-      "React Icons",
-      "React Router DOM 7",
-      "React Scroll",
-      "GitHub Pages"
-    ],
-    category: ["Frontend Application"],
-    displayCategory: "Tourism Web App",
-    role: "Frontend Developer",
-    duration: "2025",
-    features: [
-      "Full-screen hero section with travel-focused call-to-action",
-      "Popular Sri Lankan destinations including Sigiriya, Kandy, Ella, Yala, and Mirissa",
-      "Curated tour packages with duration, group size, pricing, and descriptions",
-      "Responsive mobile-friendly navigation with hamburger menu",
-      "Smooth scrolling navigation between website sections",
-      "Scroll-triggered animations using AOS",
-      "Professional local guides, certified agency, and 24/7 support highlights",
-      "Modern responsive UI built with Tailwind CSS 4",
-      "Component-based architecture using React",
-      "Fast development and production builds using Vite",
-      "Deployed and hosted using GitHub Pages"
-    ],
-    highlights: "Designed and developed a modern Sri Lankan tourism experience using React 19 and Tailwind CSS 4, combining responsive UI, destination discovery, tour packages, smooth navigation, and engaging scroll animations.",
-    demo: "https://goceylon.vercel.app/",
-    code: "https://github.com/umindudinal/GoCeylon.git"
-  },
-  {
-    id: "itum-library-management-java",
-    title: "ITUM Library Management System – Java",
-    description:
-      "A console-based library management application built with Java and object-oriented programming, featuring book catalog management, member records, borrowing and returns, overdue fine calculation, and persistent file storage.",
-    longDescription:
-      "The ITUM Library Management System is a Java-based application designed to simplify library operations through a structured, menu-driven console interface. It supports book catalog management, multi-criteria searching, member registration, book borrowing and returns, transaction history, and operational statistics. The system uses object-oriented design to organize library, book, member, transaction, and data management responsibilities. File-based persistence stores book records, member information, and transaction history between application sessions. Additional business rules enforce a maximum of three concurrent loans per member, a default 14-day loan period, and an overdue fine of Rs. 20 per day.",
-    image: projectImg10,
-    tech: [
-      "Java",
-      "Java SE",
-      "Object-Oriented Programming",
-      "File Handling",
-      "File I/O",
-      "Collections Framework",
-      "ArrayList",
-      "Java Scanner",
-      "LocalDate",
-      "Date & Time API",
-      "Console UI",
-      "ANSI Terminal Styling",
-      "Data Persistence",
-      "IntelliJ IDEA"
-    ],
-    category: ["Console Application"],
-    displayCategory: "Console Library",
-    role: "Java Developer",
-    duration: "2026",
-    features: [
-      "Book catalog management",
-      "Add, edit, and remove books",
-      "Search books by title, author, ISBN, or book ID",
-      "Filter books by category and availability",
-      "Library member registration and management",
-      "Book borrowing and return processing",
-      "Maximum three concurrent loans per member",
-      "Automatic due-date tracking",
-      "Overdue fine calculation at Rs. 20 per day",
-      "Fine settlement during book returns",
-      "Transaction history with timestamps",
-      "Unique transaction identifiers",
-      "Persistent storage using text files",
-      "Automatic initialization of data files",
-      "Library statistics dashboard",
-      "Overdue book alerts",
-      "Formatted console tables",
-      "Color-coded book availability and status indicators",
-      "Input validation and safe console interaction"
-    ],
-    highlights:
-      "Implemented a persistent Java library management application using object-oriented design and file handling. Developed book and member management, borrowing and return workflows, transaction auditing, overdue fine calculations, lending-limit enforcement, and a console-based analytics dashboard without requiring an external database.",
-    demo: "",
-    code: "https://github.com/umindudinal/Library_Management_System_JAVA.git"
-  },
-  {
-    id: "shopper-ecommerce-website",
-    title: "Shopper – E-Commerce Clothing Store",
-    description:
-      "A modern, responsive e-commerce clothing website built with React, featuring men's, women's, and kids' collections, product detail pages, shopping cart UI, and login/signup forms.",
-    longDescription:
-      "Shopper is a modern clothing-store frontend designed to provide a smooth online shopping experience across desktop and mobile devices. The application includes a home page with featured products, popular women's collections, exclusive offers, new arrivals, and a newsletter section. Customers can browse men's, women's, and kids' clothing categories, open individual product pages, and access shopping cart and authentication interfaces. React Context API manages shared shop state, while React Router DOM supports client-side navigation and dynamic product routes. The project uses reusable React components, component-specific CSS, and Vite for development and production builds.",
-    image: projectImg11,
-    tech: [
-      "React 19",
-      "JavaScript ES6+",
-      "Vite 7",
-      "React Router DOM 7",
-      "React Context API",
-      "HTML5",
-      "CSS3",
-      "Responsive Web Design",
-      "Component-Based Architecture",
-      "Node.js",
-      "npm",
-      "Git",
-      "GitHub"
-    ],
-    category: ["Frontend Application"],
-    displayCategory: "E-Commerce Store",
-    role: "Frontend Developer",
-    duration: "2026",
-    features: [
-      "Responsive clothing-store homepage",
-      "Men's clothing category",
-      "Women's clothing category",
-      "Kids' clothing category",
-      "Product listing and category filtering",
-      "Individual product detail pages",
-      "Dynamic product routing using URL parameters",
-      "Breadcrumb navigation",
-      "Shopping cart interface",
-      "Login and signup forms",
-      "Popular products section",
-      "Exclusive offers banner",
-      "New collections grid",
-      "Newsletter subscription interface",
-      "Reusable product cards and UI components",
-      "Global shop state using React Context API",
-      "Mobile-friendly responsive layouts",
-      "Component-specific CSS styling"
-    ],
-    highlights:
-      "Developed a responsive clothing-store frontend using React 19, React Router DOM 7, and Vite 7. Implemented category-based product browsing, dynamic product detail routes, reusable components, and shared application state with React Context API.",
-    demo: "https://shoperapp.vercel.app/",
-    code: "https://github.com/umindudinal/e-commerce-website"
-  },
+
+  //Swift POS System
   {
     id: "swiftpos-system",
     title: "SwiftPOS – Point of Sale & Inventory Management System",
@@ -637,7 +471,199 @@ export const projects = [
       "Developed a Java Swing POS application integrated with MySQL through JDBC. Implemented retail checkout workflows, inventory updates, customer management, transaction auditing, receipt generation, and dashboard metrics, with Maven-based project configuration.",
     demo: "",
     code: "https://github.com/umindudinal/SwiftPOS-System"
+  },
+
+  //Smart Home IoT
+  {
+    id: "smart-home-automation",
+    title: "Smart Home Automation System",
+    description: "An embedded smart home automation system built with an ATmega32 microcontroller that automatically controls temperature, lighting, and gas safety using real-time sensor data.",
+    longDescription: "Smart Home Automation System is an embedded automation project developed using Embedded C and an ATmega32 AVR microcontroller. The system continuously monitors temperature, ambient light, and smoke/gas levels through analog sensors and automatically controls a fan, heater, lamp, and safety buzzer according to predefined conditions. A 16x2 LCD provides real-time temperature and system-status feedback, while the complete circuit can be designed and tested using Proteus simulation before physical deployment.",
+    image: projectImg7,
+    tech: [
+      "Embedded C",
+      "ATmega32",
+      "AVR-GCC",
+      "Atmel Studio 7",
+      "Proteus Design Suite",
+      "ADC",
+      "LDR Sensor",
+      "Smoke/Gas Sensor",
+      "Relay Module",
+      "16x2 LCD"
+    ],
+    category: ["Embedded & IoT"],
+    displayCategory: "Home Automation",
+    role: "Embedded Systems Developer",
+    duration: "2026",
+    features: [
+      "Automatic temperature monitoring and control",
+      "Fan activation when temperature exceeds the defined threshold",
+      "Automatic heater control for low-temperature conditions",
+      "LDR-based automatic lighting control",
+      "Real-time smoke and gas detection with safety alarm",
+      "Live temperature and system-status display on a 16x2 LCD",
+      "ADC-based analog sensor data acquisition",
+      "Four relay-controlled outputs for heater, fan, lamp, and buzzer",
+      "Fully autonomous control loop without manual intervention",
+      "Complete Proteus circuit simulation for testing and validation",
+      "Configurable temperature, light, and smoke threshold values"
+    ],
+    highlights: "Designed and developed an autonomous embedded home automation controller using ATmega32 and Embedded C, integrating temperature, light, and gas sensors with relay-controlled appliances and real-time LCD monitoring.",
+    demo: "",
+    code: "https://github.com/umindudinal/Smart-Home-Automation-System.git"
+  },
+
+  //ITUM LMS System
+  {
+    id: "itum-library-management-java",
+    title: "ITUM Library Management System – Java",
+    description:
+      "A console-based library management application built with Java and object-oriented programming, featuring book catalog management, member records, borrowing and returns, overdue fine calculation, and persistent file storage.",
+    longDescription:
+      "The ITUM Library Management System is a Java-based application designed to simplify library operations through a structured, menu-driven console interface. It supports book catalog management, multi-criteria searching, member registration, book borrowing and returns, transaction history, and operational statistics. The system uses object-oriented design to organize library, book, member, transaction, and data management responsibilities. File-based persistence stores book records, member information, and transaction history between application sessions. Additional business rules enforce a maximum of three concurrent loans per member, a default 14-day loan period, and an overdue fine of Rs. 20 per day.",
+    image: projectImg10,
+    tech: [
+      "Java",
+      "Java SE",
+      "Object-Oriented Programming",
+      "File Handling",
+      "File I/O",
+      "Collections Framework",
+      "ArrayList",
+      "Java Scanner",
+      "LocalDate",
+      "Date & Time API",
+      "Console UI",
+      "ANSI Terminal Styling",
+      "Data Persistence",
+      "IntelliJ IDEA"
+    ],
+    category: ["Console Application"],
+    displayCategory: "Console Library",
+    role: "Java Developer",
+    duration: "2026",
+    features: [
+      "Book catalog management",
+      "Add, edit, and remove books",
+      "Search books by title, author, ISBN, or book ID",
+      "Filter books by category and availability",
+      "Library member registration and management",
+      "Book borrowing and return processing",
+      "Maximum three concurrent loans per member",
+      "Automatic due-date tracking",
+      "Overdue fine calculation at Rs. 20 per day",
+      "Fine settlement during book returns",
+      "Transaction history with timestamps",
+      "Unique transaction identifiers",
+      "Persistent storage using text files",
+      "Automatic initialization of data files",
+      "Library statistics dashboard",
+      "Overdue book alerts",
+      "Formatted console tables",
+      "Color-coded book availability and status indicators",
+      "Input validation and safe console interaction"
+    ],
+    highlights:
+      "Implemented a persistent Java library management application using object-oriented design and file handling. Developed book and member management, borrowing and return workflows, transaction auditing, overdue fine calculations, lending-limit enforcement, and a console-based analytics dashboard without requiring an external database.",
+    demo: "",
+    code: "https://github.com/umindudinal/Library_Management_System_JAVA.git"
+  },
+
+  //Go Ceylon
+  {
+    id: "go-ceylon",
+    title: "Tourist Web Application (GoCeylon)",
+    description: "A modern and responsive Sri Lanka tourism web application that helps travelers explore destinations, tour packages, and travel services through an engaging and user-friendly interface.",
+    longDescription: "GoCeylon is a modern front-end tourism platform designed to showcase the beauty of Sri Lanka and help travelers discover popular destinations, curated tour packages, and travel services. The application features an immersive hero section, destination highlights, detailed tour packages, trust-building features, smooth navigation, and scroll-based animations. Built with React 19, Tailwind CSS 4, and Vite, the application delivers a fast, responsive, and visually engaging experience across desktop and mobile devices.",
+    image: projectImg8,
+    tech: [
+      "JavaScript",
+      "React 19",
+      "Tailwind CSS 4",
+      "Vite 7",
+      "AOS",
+      "React Icons",
+      "React Router DOM 7",
+      "React Scroll",
+      "GitHub Pages"
+    ],
+    category: ["Frontend Application"],
+    displayCategory: "Tourism Web App",
+    role: "Frontend Developer",
+    duration: "2025",
+    features: [
+      "Full-screen hero section with travel-focused call-to-action",
+      "Popular Sri Lankan destinations including Sigiriya, Kandy, Ella, Yala, and Mirissa",
+      "Curated tour packages with duration, group size, pricing, and descriptions",
+      "Responsive mobile-friendly navigation with hamburger menu",
+      "Smooth scrolling navigation between website sections",
+      "Scroll-triggered animations using AOS",
+      "Professional local guides, certified agency, and 24/7 support highlights",
+      "Modern responsive UI built with Tailwind CSS 4",
+      "Component-based architecture using React",
+      "Fast development and production builds using Vite",
+      "Deployed and hosted using GitHub Pages"
+    ],
+    highlights: "Designed and developed a modern Sri Lankan tourism experience using React 19 and Tailwind CSS 4, combining responsive UI, destination discovery, tour packages, smooth navigation, and engaging scroll animations.",
+    demo: "https://goceylon.vercel.app/",
+    code: "https://github.com/umindudinal/GoCeylon.git"
+  },
+
+  //Shopper Frontend
+  {
+    id: "shopper-ecommerce-website",
+    title: "Shopper – E-Commerce Clothing Store",
+    description:
+      "A modern, responsive e-commerce clothing website built with React, featuring men's, women's, and kids' collections, product detail pages, shopping cart UI, and login/signup forms.",
+    longDescription:
+      "Shopper is a modern clothing-store frontend designed to provide a smooth online shopping experience across desktop and mobile devices. The application includes a home page with featured products, popular women's collections, exclusive offers, new arrivals, and a newsletter section. Customers can browse men's, women's, and kids' clothing categories, open individual product pages, and access shopping cart and authentication interfaces. React Context API manages shared shop state, while React Router DOM supports client-side navigation and dynamic product routes. The project uses reusable React components, component-specific CSS, and Vite for development and production builds.",
+    image: projectImg11,
+    tech: [
+      "React 19",
+      "JavaScript ES6+",
+      "Vite 7",
+      "React Router DOM 7",
+      "React Context API",
+      "HTML5",
+      "CSS3",
+      "Responsive Web Design",
+      "Component-Based Architecture",
+      "Node.js",
+      "npm",
+      "Git",
+      "GitHub"
+    ],
+    category: ["Frontend Application"],
+    displayCategory: "E-Commerce Store",
+    role: "Frontend Developer",
+    duration: "2026",
+    features: [
+      "Responsive clothing-store homepage",
+      "Men's clothing category",
+      "Women's clothing category",
+      "Kids' clothing category",
+      "Product listing and category filtering",
+      "Individual product detail pages",
+      "Dynamic product routing using URL parameters",
+      "Breadcrumb navigation",
+      "Shopping cart interface",
+      "Login and signup forms",
+      "Popular products section",
+      "Exclusive offers banner",
+      "New collections grid",
+      "Newsletter subscription interface",
+      "Reusable product cards and UI components",
+      "Global shop state using React Context API",
+      "Mobile-friendly responsive layouts",
+      "Component-specific CSS styling"
+    ],
+    highlights:
+      "Developed a responsive clothing-store frontend using React 19, React Router DOM 7, and Vite 7. Implemented category-based product browsing, dynamic product detail routes, reusable components, and shared application state with React Context API.",
+    demo: "https://shoperapp.vercel.app/",
+    code: "https://github.com/umindudinal/e-commerce-website"
   }
+
 ];
 
 export const workData = [
