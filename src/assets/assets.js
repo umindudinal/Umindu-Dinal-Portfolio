@@ -28,6 +28,7 @@ import projectImg9 from '../assets/project9.avif';
 import projectImg10 from '../assets/project10.avif';
 import projectImg11 from '../assets/project11.avif';
 import projectImg12 from '../assets/project12.avif';
+import projectImg13 from '../assets/project13.avif';
 import logo from '../assets/logo.avif';
  
 export const assets = {
@@ -512,6 +513,58 @@ export const projects = [
     highlights: "Designed and developed an autonomous embedded home automation controller using ATmega32 and Embedded C, integrating temperature, light, and gas sensors with relay-controlled appliances and real-time LCD monitoring.",
     demo: "",
     code: "https://github.com/umindudinal/Smart-Home-Automation-System.git"
+  },
+
+  //Driver Drowsiness IoT
+  {
+    id: "driver-drowsiness-iot-system",
+    title: "Driver Drowsiness IoT System",
+    description:
+      "A real-time driver fatigue monitoring system that detects prolonged eye closure using computer vision and sends alerts to an ESP32-S3 IoT node.",
+    longDescription:
+      "The Driver Drowsiness IoT System monitors a driver's eyes through a live webcam feed and calculates the Eye Aspect Ratio (EAR) using MediaPipe facial landmarks. When eye closure exceeds a configurable frame limit, the system displays a drowsiness alert, sends an HTTP notification to an ESP32-S3 node for buzzer or LED feedback, and records the event with a timestamp and snapshot. A Flask web dashboard provides live video, EAR waveform monitoring, threshold calibration, ESP32 status, and event history.",
+    image: projectImg13,
+    tech: [
+      "Python 3.10+",
+      "OpenCV",
+      "MediaPipe",
+      "NumPy",
+      "Flask",
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Canvas API",
+      "Web Audio API",
+      "REST API",
+      "MJPEG Streaming",
+      "HTTP over Wi-Fi",
+      "ESP32-S3",
+      "CSV Logging"
+    ],
+    category: ["Embedded & IoT"],
+    displayCategory: "Driver Safety & IoT Monitoring",
+    role: "IoT & Computer Vision Developer",
+    duration: "2026",
+    features: [
+      "Real-time webcam-based eye monitoring",
+      "Eye Aspect Ratio (EAR) calculation",
+      "Blink-resistant drowsiness detection",
+      "Live video feed with facial landmark overlays",
+      "Real-time 90-sample EAR waveform",
+      "Configurable EAR threshold and closed-frame limit",
+      "ESP32-S3 alert dispatch over HTTP",
+      "Buzzer and LED alert integration",
+      "Live ESP32 connection status",
+      "Optional browser audio alarm",
+      "Timestamped CSV event history",
+      "JPEG snapshots of drowsiness events",
+      "Dashboard controls for testing alerts",
+      "Standalone OpenCV desktop mode"
+    ],
+    highlights:
+      "Implemented a computer-vision-based driver monitoring workflow using MediaPipe eye landmarks and EAR-based detection. Integrated a Flask telemetry dashboard, configurable detection thresholds, event logging, and HTTP alert communication with an ESP32-S3 hardware node.",
+    demo: "",
+    code: "https://github.com/umindudinal/Driver-Drowsiness-IoT-System"
   },
 
   //ITUM LMS System
