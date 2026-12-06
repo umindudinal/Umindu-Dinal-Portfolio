@@ -17,6 +17,7 @@ import {
 import profileImg from '../assets/profile.avif';
 import aboutProfile from '../assets/aboutprofile.avif';
 import heroProfileImg from '../assets/Formal Portrait with Striped Tie.png';
+import heroCartoonImg from '../assets/Cartoon Portrait in Striped Tie.png';
 import projectImg1 from '../assets/project1.avif';
 import projectImg2 from '../assets/project2.avif';
 import projectImg3 from '../assets/project3.avif';
@@ -36,6 +37,7 @@ export const assets = {
   profileImg,
   aboutProfile,
   heroProfile: heroProfileImg,
+  heroCartoonProfile: heroCartoonImg,
   logo,
 };
 
@@ -581,7 +583,7 @@ export const projects = [
     tech: [
       "Java",
       "Java SE",
-      "Object-Oriented Programming",
+      "OOP",
       "File Handling",
       "File I/O",
       "Collections Framework",

@@ -228,7 +228,7 @@ const Skills = () => {
                   <motion.span
                     layoutId='activeSkillGlow'
                     transition={{ type: 'spring', stiffness: 520, damping: 35 }}
-                    className='absolute inset-x-0 top-0 bottom-0.5 rounded-t-xs bg-purple/8 dark:bg-purple/10 -z-10'
+                    className='absolute inset-x-0 top-0 bottom-0.5 rounded-none bg-purple/8 dark:bg-purple/10 -z-10'
                   />
                 )}
                 <span className='relative z-10'>{cat.label}</span>
@@ -270,7 +270,7 @@ const Skills = () => {
                     key={tech.name}
                     variants={cardVariants}
                     whileHover={{ y: -4 }}
-                    className='rounded-sm border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-dark-200/80 hover:border-purple/50 p-3.5 sm:p-5 transition-colors duration-300 flex flex-col justify-between group cursor-default relative overflow-hidden'
+                    className='rounded-none border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-dark-200/80 hover:border-purple/50 p-3.5 sm:p-5 transition-colors duration-300 flex flex-col justify-between group cursor-default relative overflow-hidden'
                   >
                     <div className='flex items-start justify-between gap-2'>
                       <div className={`text-2xl sm:text-3xl ${tech.color} group-hover:scale-110 transition-transform duration-300`}>

@@ -53,7 +53,7 @@ const Footer = () => {
               href='https://github.com/umindudinal'
               target='_blank'
               rel='noopener noreferrer'
-              className='w-10 h-10 rounded-sm border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-dark-200/80 flex items-center justify-center text-slate-700 dark:text-gray-300 hover:text-purple hover:border-purple/50 transition-colors text-base'
+              className='w-10 h-10 rounded-none border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-dark-200/80 flex items-center justify-center text-slate-700 dark:text-gray-300 hover:text-purple hover:border-purple/50 transition-colors text-base'
               title='GitHub Profile'
               aria-label='GitHub Profile'
             >
@@ -63,7 +63,7 @@ const Footer = () => {
               href='https://www.linkedin.com/in/umindu-dinal-212688375/'
               target='_blank'
               rel='noopener noreferrer'
-              className='w-10 h-10 rounded-sm border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-dark-200/80 flex items-center justify-center text-slate-700 dark:text-gray-300 hover:text-purple hover:border-purple/50 transition-colors text-base'
+              className='w-10 h-10 rounded-none border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-dark-200/80 flex items-center justify-center text-slate-700 dark:text-gray-300 hover:text-purple hover:border-purple/50 transition-colors text-base'
               title='LinkedIn Profile'
               aria-label='LinkedIn Profile'
             >
@@ -73,7 +73,7 @@ const Footer = () => {
             <button
               type='button'
               onClick={scrollToTop}
-              className='flex items-center gap-2 px-4 py-2.5 rounded-xs border border-slate-300 dark:border-white/20 hover:border-purple bg-white/60 dark:bg-dark-200/60 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-800 dark:text-white hover:text-purple dark:hover:text-purple transition-colors cursor-pointer'
+              className='flex items-center gap-2 px-4 py-2.5 rounded-none border border-slate-300 dark:border-white/20 hover:border-purple bg-white/60 dark:bg-dark-200/60 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-800 dark:text-white hover:text-purple dark:hover:text-purple transition-colors cursor-pointer'
             >
               <span>Back to Top</span>
               <FaArrowUp className='text-[10px]' />

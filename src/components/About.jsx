@@ -5,7 +5,7 @@ import { FaArrowRight } from 'react-icons/fa'
 
 const profileMeta = [
   { label: 'Name', value: 'Umindu Dinal' },
-  { label: 'Education', value: 'ITUM (University of Moratuwa)' },
+  { label: 'Education', value: 'NDT · ITUM (Moratuwa)' },
   { label: 'Location', value: 'Polonnaruwa, Sri Lanka' },
 ];
 
@@ -18,7 +18,7 @@ const About = () => {
       {/* Subtle Crimson Ambient Glow */}
       <div
         aria-hidden='true'
-        className='absolute top-1/3 left-0 w-96 h-96 bg-purple/8 rounded-full blur-3xl pointer-events-none'
+        className='absolute top-1/3 right-0 w-96 h-96 bg-purple/8 rounded-full blur-3xl pointer-events-none'
       />
 
       <div className='container mx-auto px-4 sm:px-10 lg:px-20 xl:px-24 max-w-360 relative z-10'>
@@ -45,154 +45,80 @@ const About = () => {
           </span>
         </motion.div>
 
-        {/* 2-Column Editorial Layout */}
-        <div className='grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start'>
+        {/* Top Horizontal Magazine Split: Narrative Left + Box-Free Cutout Right */}
+        <div className='grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end'>
 
-          {/* Left Column: Framed Portrait & Minimal Metadata Strip */}
+          {/* Left Column: Headline, Bio, Inline Meta & CTAs */}
           <motion.div
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             viewport={{ once: true, amount: 0.15 }}
-            className='lg:col-span-5'
+            className='lg:col-span-7 lg:pb-10'
           >
-            {/* Sharp Editorial Portrait Frame */}
-            <div className='relative rounded-sm overflow-hidden border border-slate-200 dark:border-white/10 bg-dark-300 group'>
-              <img
-                src={assets.aboutProfile}
-                alt='Umindu Dinal'
-                className='w-full aspect-4/5 object-cover object-top transition-transform duration-700 ease-out group-hover:scale-103'
-              />
-              <div
-                aria-hidden='true'
-                className='absolute inset-0 bg-linear-to-t from-black/85 via-black/20 to-transparent pointer-events-none'
-              />
-
-              {/* Bottom Caption Overlay */}
-              <div className='absolute bottom-5 left-5 right-5 z-10'>
-                <p className='text-[10px] font-bold uppercase tracking-[0.16em] text-purple'>
-                  NDT in Information Technology
-                </p>
-                <p
-                  className='text-sm sm:text-base font-bold mt-1 leading-snug'
-                  style={{ color: '#ffffff' }}
-                >
-                  Institute of Technology University of Moratuwa (ITUM)
-                </p>
-              </div>
-            </div>
-
-            {/* Minimal Key Details Strip */}
-            <div className='mt-5 divide-y divide-slate-200 dark:divide-white/10 border-y border-slate-200 dark:border-white/10'>
-              {profileMeta.map((item) => (
-                <div
-                  key={item.label}
-                  className='py-3 flex items-center justify-between gap-4'
-                >
-                  <span className='text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-gray-400'>
-                    {item.label}
-                  </span>
-                  <span className='text-xs sm:text-[13px] font-semibold text-slate-900 dark:text-white text-right'>
-                    {item.value}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Right Column: Editorial Narrative & 4 Numbered Capability Pillars */}
-          <motion.div
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            viewport={{ once: true, amount: 0.15 }}
-            className='lg:col-span-7'
-          >
-            {/* Eyebrow & Display Statement */}
             <p className='text-[11px] font-bold uppercase tracking-[0.18em] text-purple mb-3'>
               My Technical Background
             </p>
-            <h3 className='font-display font-normal uppercase text-3xl sm:text-4xl lg:text-[2.65rem] leading-[1.06] tracking-[0.02em] text-slate-900 dark:text-white mb-6'>
+
+            <h3 className='font-display font-normal uppercase text-3xl sm:text-4xl lg:text-[2.85rem] leading-[1.04] tracking-[0.02em] text-slate-900 dark:text-white mb-6'>
               Building Scalable Web, Mobile, AI &amp; Embedded Systems.
             </h3>
 
-            {/* Narrative Paragraphs */}
-            <div className='space-y-4 text-sm sm:text-[15px] text-slate-600 dark:text-gray-300 leading-[1.7] max-w-2xl'>
+            <div className='space-y-4 text-sm sm:text-[15px] text-slate-600 dark:text-gray-300 leading-[1.7] max-w-2xl mb-8'>
               <p>
-                I am an IT Undergraduate at{' '}
+                I&apos;m an IT undergraduate at{' '}
                 <strong className='font-semibold text-slate-900 dark:text-white'>
                   ITUM (University of Moratuwa)
-                </strong>
-                , specializing in software engineering, full-stack web architecture, AI computer vision, and embedded systems.
-              </p>
-              <p>
-                My engineering stack spans cross-platform web &amp; mobile applications with{' '}
-                <strong className='font-semibold text-purple'>
-                  React 19, Flutter &amp; Tailwind CSS
-                </strong>
-                , robust backend APIs using{' '}
-                <strong className='font-semibold text-purple'>
-                  Spring Boot 3, Java 21, Node.js &amp; MySQL
-                </strong>
-                , and{' '}
-                <strong className='font-semibold text-purple'>
-                  Java Swing &amp; C# .NET
                 </strong>{' '}
-                desktop software.
+                with a strong interest in building clean, practical software across web, mobile, AI, and embedded systems.
               </p>
               <p>
-                I also build deep learning &amp; computer vision pipelines (
+                I build web and mobile apps using{' '}
                 <strong className='font-semibold text-purple'>
-                  YOLOv8, OpenCV, TensorFlow
+                  React, Flutter &amp; Tailwind CSS
                 </strong>
-                ) and embedded microcontroller automation (
+                , backend APIs with{' '}
                 <strong className='font-semibold text-purple'>
-                  ATmega32, Embedded C &amp; Proteus
+                  Spring Boot, Java, Node.js &amp; MySQL
                 </strong>
-                ).
+                , and desktop apps in{' '}
+                <strong className='font-semibold text-purple'>
+                  Java &amp; C#
+                </strong>
+                .
+              </p>
+              <p>
+                I also enjoy working on computer vision projects with{' '}
+                <strong className='font-semibold text-purple'>
+                  YOLOv8, OpenCV &amp; TensorFlow
+                </strong>{' '}
+                and IoT hardware automation using{' '}
+                <strong className='font-semibold text-purple'>
+                  ATmega32 &amp; Embedded C
+                </strong>
+                .
               </p>
             </div>
 
-            {/* 4 Numbered Capability Pillars */}
-            <div className='mt-9 grid grid-cols-1 sm:grid-cols-2 gap-4'>
-              {aboutInfo.map((data, index) => {
-                const IconComp = data.icon;
-                const formattedIndex = String(index + 1).padStart(2, '0');
-                return (
-                  <motion.div
-                    key={data.title}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{
-                      duration: 0.45,
-                      delay: index * 0.08,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    viewport={{ once: true, amount: 0.15 }}
-                    className='rounded-sm border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-dark-100/70 hover:border-purple/50 p-5 transition-colors duration-300 group'
-                  >
-                    <div className='flex items-center justify-between gap-3'>
-                      <span className='font-display font-normal text-2xl leading-none text-gradient tracking-wide'>
-                        {formattedIndex}
-                      </span>
-                      <IconComp className='text-purple text-lg shrink-0 group-hover:scale-110 transition-transform duration-300' />
-                    </div>
-                    <h4 className='text-sm font-bold uppercase tracking-[0.05em] text-slate-900 dark:text-white mt-3.5 mb-1.5 group-hover:text-purple transition-colors'>
-                      {data.title}
-                    </h4>
-                    <p className='text-xs sm:text-[13px] text-slate-600 dark:text-gray-400 leading-[1.6]'>
-                      {data.description}
-                    </p>
-                  </motion.div>
-                );
-              })}
+            {/* Inline 3-Column Metadata Strip */}
+            <div className='grid grid-cols-1 sm:grid-cols-3 gap-4 py-4 border-y border-slate-200 dark:border-white/10 mb-8'>
+              {profileMeta.map((item) => (
+                <div key={item.label}>
+                  <p className='text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-gray-400'>
+                    {item.label}
+                  </p>
+                  <p className='text-xs sm:text-[13px] font-semibold text-slate-900 dark:text-white mt-1'>
+                    {item.value}
+                  </p>
+                </div>
+              ))}
             </div>
 
-            {/* Editorial Action Row */}
-            <div className='mt-8 grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-3'>
+            {/* Action Buttons */}
+            <div className='grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-3'>
               <a
                 href='#education'
-                className='px-6 py-3.5 bg-linear-to-r from-purple to-pink rounded-xs font-bold text-[11px] sm:text-xs tracking-[0.14em] uppercase text-white shadow-lg shadow-purple/25 hover:shadow-purple/45 hover:brightness-110 transition duration-300 inline-flex items-center justify-center gap-2.5'
+                className='px-6 py-3.5 bg-linear-to-r from-purple to-pink rounded-none font-bold text-[11px] sm:text-xs tracking-[0.14em] uppercase text-white shadow-lg shadow-purple/25 hover:shadow-purple/45 hover:brightness-110 transition duration-300 inline-flex items-center justify-center gap-2.5'
               >
                 <span>Education &amp; Journey</span>
                 <FaArrowRight className='text-[11px]' />
@@ -200,14 +126,91 @@ const About = () => {
 
               <a
                 href='#contact'
-                className='px-6 py-3.5 rounded-xs border border-slate-300 dark:border-white/25 hover:border-purple dark:hover:border-purple bg-white/60 dark:bg-dark-100/50 backdrop-blur-sm font-bold text-[11px] sm:text-xs tracking-[0.14em] uppercase text-slate-900 dark:text-white hover:text-purple dark:hover:text-purple transition duration-300 inline-flex items-center justify-center'
+                className='px-6 py-3.5 rounded-none border border-slate-300 dark:border-white/25 hover:border-purple dark:hover:border-purple bg-white/60 dark:bg-dark-100/50 backdrop-blur-sm font-bold text-[11px] sm:text-xs tracking-[0.14em] uppercase text-slate-900 dark:text-white hover:text-purple dark:hover:text-purple transition duration-300 inline-flex items-center justify-center'
               >
                 Get In Touch
               </a>
             </div>
           </motion.div>
 
+          {/* Right Column: Box-Free Transparent Cutout Blending into Background */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true, amount: 0.15 }}
+            className='lg:col-span-5 flex justify-center lg:justify-end items-end self-end relative order-first lg:order-0'
+          >
+            <div className='relative w-full max-w-105 lg:max-w-120 flex justify-center items-end pt-10 sm:pt-14 lg:pt-16'>
+              {/* Subtle Radial Spotlight Behind Cutout */}
+              <div
+                aria-hidden='true'
+                className='hero-spotlight absolute inset-0 pointer-events-none'
+              />
+              {/* Giant UMINDU Watermark Behind Head */}
+              <div
+                aria-hidden='true'
+                className='absolute inset-x-0 top-0 sm:-top-2 lg:-top-3 z-0 flex justify-center pointer-events-none select-none overflow-visible'
+              >
+                <motion.span
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  className='font-display font-normal uppercase text-[22vw] sm:text-[7rem] lg:text-[7.25rem] xl:text-[8.25rem] leading-[1.06] tracking-[0.02em] py-1 hero-watermark-text whitespace-nowrap'
+                >
+                  UMINDU
+                </motion.span>
+              </div>
+              <img
+                src={assets.heroProfile}
+                alt='Umindu Dinal'
+                className='relative z-10 w-full h-auto object-contain object-bottom select-none pointer-events-none'
+                style={{
+                  maskImage: 'linear-gradient(to bottom, black 78%, transparent 100%)',
+                  WebkitMaskImage: 'linear-gradient(to bottom, black 78%, transparent 100%)',
+                }}
+              />
+            </div>
+          </motion.div>
+
         </div>
+
+        {/* Bottom Full-Width 4-Column Pillars Strip (01 | 02 | 03 | 04) */}
+        <div className='border-t border-slate-200 dark:border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'>
+          {aboutInfo.map((data, index) => {
+            const IconComp = data.icon;
+            const formattedIndex = String(index + 1).padStart(2, '0');
+            return (
+              <motion.div
+                key={data.title}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.4,
+                  delay: index * 0.07,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                viewport={{ once: true, amount: 0.15 }}
+                className='py-7 sm:px-6 first:sm:pl-0 lg:px-6 lg:first:pl-0 lg:last:pr-0 border-b lg:border-b-0 lg:border-r lg:last:border-r-0 sm:odd:border-r border-slate-200 dark:border-white/10 hover:bg-purple/4 transition-colors duration-300 group'
+              >
+                <div className='flex items-center justify-between gap-3 mb-4'>
+                  <span className='font-display font-normal text-3xl leading-none text-gradient tracking-wide'>
+                    {formattedIndex}
+                  </span>
+                  <IconComp className='text-purple text-lg shrink-0 group-hover:scale-110 transition-transform duration-300' />
+                </div>
+                <h4 className='text-sm font-bold uppercase tracking-[0.05em] text-slate-900 dark:text-white mb-2 group-hover:text-purple transition-colors'>
+                  {data.title}
+                </h4>
+                <p className='text-xs sm:text-[13px] text-slate-600 dark:text-gray-400 leading-[1.6]'>
+                  {data.description}
+                </p>
+              </motion.div>
+            );
+          })}
+        </div>
+
       </div>
     </section>
   )

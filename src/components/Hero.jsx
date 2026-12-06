@@ -1,5 +1,5 @@
-import React from 'react'
-import { motion } from 'framer-motion'
+import React, { useRef, useState } from 'react'
+import { motion, useMotionTemplate, useMotionValue, useSpring } from 'framer-motion'
 import { assets, heroStats } from '../assets/assets'
 import { FaArrowRight, FaMapMarkerAlt } from 'react-icons/fa'
 
@@ -11,6 +11,56 @@ const internshipRoles = [
 ];
 
 const Hero = () => {
+  const portraitRef = useRef(null);
+  const [isHovered, setIsHovered] = useState(false);
+
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const revealRadius = useMotionValue(0);
+
+  const smoothX = useSpring(mouseX, { stiffness: 360, damping: 32, mass: 0.35 });
+  const smoothY = useSpring(mouseY, { stiffness: 360, damping: 32, mass: 0.35 });
+  const smoothRadius = useSpring(revealRadius, { stiffness: 280, damping: 28 });
+
+  const cartoonClipPath = useMotionTemplate`circle(${smoothRadius}px at ${smoothX}px ${smoothY}px)`;
+  const realMaskImage = useMotionTemplate`radial-gradient(circle at ${smoothX}px ${smoothY}px, transparent ${smoothRadius}px, black calc(${smoothRadius}px + 1px))`;
+
+  const getTargetRadius = (rect) => (rect.width >= 480 ? 115 : 82);
+
+  const handlePointerEnter = (clientX, clientY) => {
+    const el = portraitRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
+
+    // Jump position on entry so the reveal circle opens directly under the cursor
+    mouseX.set(x);
+    mouseY.set(y);
+    smoothX.jump(x);
+    smoothY.jump(y);
+
+    setIsHovered(true);
+    revealRadius.set(getTargetRadius(rect));
+  };
+
+  const handlePointerMove = (clientX, clientY) => {
+    const el = portraitRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    mouseX.set(clientX - rect.left);
+    mouseY.set(clientY - rect.top);
+    if (!isHovered) {
+      setIsHovered(true);
+      revealRadius.set(getTargetRadius(rect));
+    }
+  };
+
+  const handlePointerLeave = () => {
+    setIsHovered(false);
+    revealRadius.set(0);
+  };
+
   return (
     <section
       id='home'
@@ -82,7 +132,7 @@ const Hero = () => {
             <div className='mt-6 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3'>
               <a
                 href="#projects"
-                className='px-4 sm:px-6 py-3.5 bg-linear-to-r from-purple to-pink rounded-xs font-bold text-[10px] sm:text-xs tracking-[0.12em] sm:tracking-[0.14em] uppercase text-white shadow-lg shadow-purple/25 hover:shadow-purple/45 hover:brightness-110 transition duration-300 inline-flex items-center justify-center gap-2'
+                className='px-4 sm:px-6 py-3.5 bg-linear-to-r from-purple to-pink rounded-none font-bold text-[10px] sm:text-xs tracking-[0.12em] sm:tracking-[0.14em] uppercase text-white shadow-lg shadow-purple/25 hover:shadow-purple/45 hover:brightness-110 transition duration-300 inline-flex items-center justify-center gap-2'
               >
                 <span>View Projects</span>
                 <FaArrowRight className='text-[10px] sm:text-[11px]' />
@@ -91,7 +141,7 @@ const Hero = () => {
               <a
                 href="/cv.pdf"
                 download="Umindu_Dinal_CV.pdf"
-                className='px-4 sm:px-6 py-3.5 rounded-xs border border-slate-300 dark:border-white/25 hover:border-purple dark:hover:border-purple bg-white/60 dark:bg-dark-100/50 backdrop-blur-sm font-bold text-[10px] sm:text-xs tracking-[0.12em] sm:tracking-[0.14em] uppercase text-slate-900 dark:text-white hover:text-purple dark:hover:text-purple transition duration-300 inline-flex items-center justify-center'
+                className='px-4 sm:px-6 py-3.5 rounded-none border border-slate-300 dark:border-white/25 hover:border-purple dark:hover:border-purple bg-white/60 dark:bg-dark-100/50 backdrop-blur-sm font-bold text-[10px] sm:text-xs tracking-[0.12em] sm:tracking-[0.14em] uppercase text-slate-900 dark:text-white hover:text-purple dark:hover:text-purple transition duration-300 inline-flex items-center justify-center'
                 title="Download CV"
               >
                 Download CV
@@ -99,22 +149,74 @@ const Hero = () => {
             </div>
           </motion.div>
 
-          {/* Center Column: Centered Transparent Portrait Overlapping PORTFOLIO */}
+          {/* Center Column: Interactive Portrait with Cursor-Following Cartoon Reveal Circle */}
           <motion.div
             initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.12, ease: 'easeOut' }}
             className='lg:col-span-4 flex justify-center items-end self-end relative z-10 order-first lg:order-0'
           >
-            <img
-              src={assets.heroProfile}
-              alt="Umindu Dinal"
-              className="w-66 sm:w-100 lg:w-125 xl:w-145 max-w-none h-auto object-contain object-bottom select-none pointer-events-none"
+            <div
+              ref={portraitRef}
+              onMouseEnter={(e) => handlePointerEnter(e.clientX, e.clientY)}
+              onMouseMove={(e) => handlePointerMove(e.clientX, e.clientY)}
+              onMouseLeave={handlePointerLeave}
+              onTouchStart={(e) => {
+                const touch = e.touches[0];
+                if (touch) handlePointerEnter(touch.clientX, touch.clientY);
+              }}
+              onTouchMove={(e) => {
+                const touch = e.touches[0];
+                if (touch) handlePointerMove(touch.clientX, touch.clientY);
+              }}
+              onTouchEnd={handlePointerLeave}
+              className="relative shrink-0 w-75 sm:w-100 lg:w-125 xl:w-145 max-w-none select-none cursor-crosshair"
               style={{
                 maskImage: 'linear-gradient(to bottom, black 74%, transparent 99%)',
                 WebkitMaskImage: 'linear-gradient(to bottom, black 74%, transparent 99%)',
               }}
-            />
+            >
+              {/* Base Real Portrait (Masked out inside the cursor circle so zero real pixels bleed behind cartoon) */}
+              <motion.img
+                src={assets.heroProfile}
+                alt="Umindu Dinal"
+                className="w-full h-auto object-contain object-bottom block pointer-events-none"
+                style={{
+                  maskImage: realMaskImage,
+                  WebkitMaskImage: realMaskImage,
+                }}
+              />
+
+              {/* Cartoon Portrait Revealed Inside Cursor Circle */}
+              <motion.img
+                src={assets.heroCartoonProfile}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-contain object-bottom pointer-events-none"
+                style={{
+                  clipPath: cartoonClipPath,
+                  WebkitClipPath: cartoonClipPath,
+                }}
+              />
+
+              {/* Subtle Glowing Lens Ring Following Cursor */}
+              <svg
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 w-full h-full z-20 overflow-visible"
+              >
+                <motion.circle
+                  cx={smoothX}
+                  cy={smoothY}
+                  r={smoothRadius}
+                  fill="none"
+                  stroke="rgba(239, 68, 68, 0.75)"
+                  strokeWidth={1.5}
+                  initial={false}
+                  animate={{ opacity: isHovered ? 1 : 0 }}
+                  transition={{ duration: 0.15 }}
+                />
+              </svg>
+            </div>
           </motion.div>
 
           {/* Right Column: Stacked Stats */}
@@ -157,7 +259,7 @@ const Hero = () => {
         {internshipRoles.map((role) => (
           <span
             key={role}
-            className="px-3.5 sm:px-4 py-1.5 rounded-full border border-slate-300 dark:border-white/15 bg-white/70 dark:bg-dark-200/80 backdrop-blur-sm text-[11px] sm:text-xs font-medium text-slate-700 dark:text-gray-200 hover:border-purple/50 transition-colors"
+            className="px-3.5 sm:px-4 py-1.5 rounded-none border border-slate-300 dark:border-white/15 bg-white/70 dark:bg-dark-200/80 backdrop-blur-sm text-[11px] sm:text-xs font-medium text-slate-700 dark:text-gray-200 hover:border-purple/50 transition-colors"
           >
             {role}
           </span>

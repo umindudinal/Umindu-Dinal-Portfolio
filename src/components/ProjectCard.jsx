@@ -25,7 +25,7 @@ const ProjectCard = ({
       {/* Framed Preview Screenshot */}
       <Link
         to={`/project/${id}`}
-        className='block relative overflow-hidden rounded-[4px] border border-slate-200 dark:border-white/10 group-hover:border-purple/50 bg-dark-300 aspect-16/10 transition-colors duration-300'
+        className='block relative overflow-hidden rounded-none border border-slate-200 dark:border-white/10 group-hover:border-purple/50 bg-dark-300 aspect-16/10 transition-colors duration-300'
       >
         <img
           src={image}
@@ -101,14 +101,14 @@ const ProjectCard = ({
         {visibleTech.map((item, idx) => (
           <span
             key={idx}
-            className='px-2.5 py-1 rounded-[2px] border border-slate-300 dark:border-white/12 bg-white/60 dark:bg-white/[0.02] text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-600 dark:text-gray-300'
+            className='px-2.5 py-1 rounded-none border border-slate-300 dark:border-white/12 bg-white/60 dark:bg-white/[0.02] text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-600 dark:text-gray-300'
           >
             {item}
           </span>
         ))}
         {remainingCount > 0 && (
           <span
-            className='px-2.5 py-1 rounded-[2px] border border-purple/30 bg-purple/10 text-[10px] font-semibold uppercase tracking-[0.1em] text-purple cursor-default'
+            className='px-2.5 py-1 rounded-none border border-purple/30 bg-purple/10 text-[10px] font-semibold uppercase tracking-[0.1em] text-purple cursor-default'
             title={`+${remainingCount} more: ${tech.slice(MAX_TECH).join(', ')}`}
           >
             +{remainingCount}

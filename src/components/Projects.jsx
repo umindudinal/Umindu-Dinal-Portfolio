@@ -131,7 +131,7 @@ const Projects = () => {
                   <motion.span
                     layoutId='activeProjectGlow'
                     transition={{ type: 'spring', stiffness: 520, damping: 35 }}
-                    className='absolute inset-x-0 top-0 bottom-0.5 rounded-t-xs bg-purple/8 dark:bg-purple/10 -z-10'
+                    className='absolute inset-x-0 top-0 bottom-0.5 rounded-none bg-purple/8 dark:bg-purple/10 -z-10'
                   />
                 )}
                 <span className='relative z-10'>{cat.label}</span>

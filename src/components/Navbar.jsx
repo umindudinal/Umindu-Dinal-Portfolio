@@ -144,7 +144,7 @@ const Navbar = () => {
             onClick={toggleTheme}
             aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
             title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
-            className="p-2 rounded-lg border border-slate-300/80 dark:border-white/15 text-slate-700 dark:text-gray-200 hover:border-purple/60 hover:bg-purple/10 transition-all duration-300 cursor-pointer flex items-center justify-center group"
+            className="p-2 rounded-none border border-slate-300/80 dark:border-white/15 text-slate-700 dark:text-gray-200 hover:border-purple/60 hover:bg-purple/10 transition-all duration-300 cursor-pointer flex items-center justify-center group"
           >
             <AnimatePresence mode="wait" initial={false}>
               {isDark ? (
@@ -180,7 +180,7 @@ const Navbar = () => {
             onClick={toggleTheme}
             aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
             title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
-            className="p-2.5 text-slate-700 dark:text-gray-200 rounded-lg border border-slate-300/80 dark:border-white/15 transition hover:border-purple/50 flex items-center justify-center cursor-pointer"
+            className="p-2.5 text-slate-700 dark:text-gray-200 rounded-none border border-slate-300/80 dark:border-white/15 transition hover:border-purple/50 flex items-center justify-center cursor-pointer"
           >
             {isDark ? (
               <FaSun className="text-amber-400 text-sm" />
@@ -191,7 +191,7 @@ const Navbar = () => {
 
           <button
             onClick={() => setShowMenu(!showMenu)}
-            className="p-2 text-slate-700 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white rounded-lg border border-slate-300/80 dark:border-white/15 transition cursor-pointer"
+            className="p-2 text-slate-700 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white rounded-none border border-slate-300/80 dark:border-white/15 transition cursor-pointer"
             aria-label="Toggle Menu"
           >
             {showMenu ? <FaXmark className="text-lg" /> : <FaBars className="text-lg" />}
@@ -210,13 +210,13 @@ const Navbar = () => {
             transition={{ duration: 0.2 }}
             className='lg:hidden container mx-auto px-4 sm:px-10 pt-3 pb-4'
           >
-            <div className='rounded-sm border border-slate-200 dark:border-white/10 bg-white/95 dark:bg-dark-100/95 backdrop-blur-xl p-5 flex flex-col space-y-1.5 items-center text-center shadow-2xl'>
+            <div className='rounded-none border border-slate-200 dark:border-white/10 bg-white/95 dark:bg-dark-100/95 backdrop-blur-xl p-5 flex flex-col space-y-1.5 items-center text-center shadow-2xl'>
               {navLinks.map((link) => (
                 <a
                   key={link.id}
                   href={`#${link.id}`}
                   onClick={(e) => handleNavClick(e, link.id)}
-                  className={`w-full py-2.5 rounded-xs text-xs font-bold uppercase tracking-[0.16em] transition duration-200 ${
+                  className={`w-full py-2.5 rounded-none text-xs font-bold uppercase tracking-[0.16em] transition duration-200 ${
                     activeSection === link.id
                       ? 'text-purple bg-purple/8'
                       : 'text-slate-800 dark:text-gray-200 hover:text-purple hover:bg-slate-100 dark:hover:bg-white/5'
@@ -243,7 +243,7 @@ const Navbar = () => {
                 <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-600 dark:text-gray-400">Appearance:</span>
                 <button
                   onClick={toggleTheme}
-                  className="flex items-center gap-2 px-3 py-1.5 rounded-xs border border-slate-300 dark:border-white/15 text-xs font-medium text-slate-800 dark:text-gray-200 hover:border-purple hover:text-purple cursor-pointer transition"
+                  className="flex items-center gap-2 px-3 py-1.5 rounded-none border border-slate-300 dark:border-white/15 text-xs font-medium text-slate-800 dark:text-gray-200 hover:border-purple hover:text-purple cursor-pointer transition"
                 >
                   {isDark ? (
                     <>

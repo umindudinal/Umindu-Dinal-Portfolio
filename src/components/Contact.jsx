@@ -155,7 +155,7 @@ const Contact = () => {
               {/* Email Row */}
               <div className='py-4 flex items-center justify-between gap-4 group'>
                 <div className='flex items-center gap-3.5 min-w-0'>
-                  <div className='w-10 h-10 rounded-sm bg-purple/10 text-purple border border-purple/25 flex items-center justify-center text-sm shrink-0'>
+                  <div className='w-10 h-10 rounded-none bg-purple/10 text-purple border border-purple/25 flex items-center justify-center text-sm shrink-0'>
                     <FaEnvelope />
                   </div>
                   <div className='min-w-0'>
@@ -173,7 +173,7 @@ const Contact = () => {
                 <div className='flex items-center gap-1.5 shrink-0'>
                   <a
                     href='mailto:umindudinal818@gmail.com'
-                    className='p-2 rounded-xs border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-dark-100/70 text-slate-600 dark:text-gray-300 hover:text-purple hover:border-purple/50 transition-colors'
+                    className='p-2 rounded-none border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-dark-100/70 text-slate-600 dark:text-gray-300 hover:text-purple hover:border-purple/50 transition-colors'
                     title='Open Mail Client'
                     aria-label='Open Mail Client'
                   >
@@ -182,7 +182,7 @@ const Contact = () => {
                   <button
                     type='button'
                     onClick={() => handleCopy('umindudinal818@gmail.com', 'email')}
-                    className='p-2 rounded-xs border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-dark-100/70 text-slate-600 dark:text-gray-300 hover:text-purple hover:border-purple/50 transition-colors cursor-pointer'
+                    className='p-2 rounded-none border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-dark-100/70 text-slate-600 dark:text-gray-300 hover:text-purple hover:border-purple/50 transition-colors cursor-pointer'
                     title='Copy Email'
                     aria-label='Copy Email'
                   >
@@ -198,7 +198,7 @@ const Contact = () => {
               {/* Phone / WhatsApp Row */}
               <div className='py-4 flex items-center justify-between gap-4 group'>
                 <div className='flex items-center gap-3.5 min-w-0'>
-                  <div className='w-10 h-10 rounded-sm bg-purple/10 text-purple border border-purple/25 flex items-center justify-center text-sm shrink-0'>
+                  <div className='w-10 h-10 rounded-none bg-purple/10 text-purple border border-purple/25 flex items-center justify-center text-sm shrink-0'>
                     <FaPhone />
                   </div>
                   <div className='min-w-0'>
@@ -220,7 +220,7 @@ const Contact = () => {
                     href='https://wa.me/94779648818'
                     target='_blank'
                     rel='noopener noreferrer'
-                    className='p-2 rounded-xs border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-dark-100/70 text-emerald-500 dark:text-emerald-400 hover:border-emerald-500/50 transition-colors'
+                    className='p-2 rounded-none border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-dark-100/70 text-emerald-500 dark:text-emerald-400 hover:border-emerald-500/50 transition-colors'
                     title='Chat on WhatsApp'
                     aria-label='Chat on WhatsApp'
                   >
@@ -229,7 +229,7 @@ const Contact = () => {
                   <button
                     type='button'
                     onClick={() => handleCopy('+94 77 964 8818', 'phone')}
-                    className='p-2 rounded-xs border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-dark-100/70 text-slate-600 dark:text-gray-300 hover:text-purple hover:border-purple/50 transition-colors cursor-pointer'
+                    className='p-2 rounded-none border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-dark-100/70 text-slate-600 dark:text-gray-300 hover:text-purple hover:border-purple/50 transition-colors cursor-pointer'
                     title='Copy Phone Number'
                     aria-label='Copy Phone Number'
                   >
@@ -244,7 +244,7 @@ const Contact = () => {
 
               {/* Location Row */}
               <div className='py-4 flex items-center gap-3.5'>
-                <div className='w-10 h-10 rounded-sm bg-purple/10 text-purple border border-purple/25 flex items-center justify-center text-sm shrink-0'>
+                <div className='w-10 h-10 rounded-none bg-purple/10 text-purple border border-purple/25 flex items-center justify-center text-sm shrink-0'>
                   <FaMapMarkerAlt />
                 </div>
                 <div>
@@ -265,7 +265,7 @@ const Contact = () => {
                 href='https://github.com/umindudinal'
                 target='_blank'
                 rel='noopener noreferrer'
-                className='p-4 rounded-sm border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-dark-100/70 hover:border-purple/50 text-slate-900 dark:text-white hover:text-purple flex items-center justify-center gap-2.5 transition-colors text-xs font-bold uppercase tracking-[0.12em] group'
+                className='p-4 rounded-none border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-dark-100/70 hover:border-purple/50 text-slate-900 dark:text-white hover:text-purple flex items-center justify-center gap-2.5 transition-colors text-xs font-bold uppercase tracking-[0.12em] group'
               >
                 <FaGithub className='text-lg group-hover:scale-110 transition-transform' />
                 <span>GitHub</span>
@@ -274,7 +274,7 @@ const Contact = () => {
                 href='https://www.linkedin.com/in/umindu-dinal-212688375/'
                 target='_blank'
                 rel='noopener noreferrer'
-                className='p-4 rounded-sm border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-dark-100/70 hover:border-purple/50 text-slate-900 dark:text-white hover:text-purple flex items-center justify-center gap-2.5 transition-colors text-xs font-bold uppercase tracking-[0.12em] group'
+                className='p-4 rounded-none border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-dark-100/70 hover:border-purple/50 text-slate-900 dark:text-white hover:text-purple flex items-center justify-center gap-2.5 transition-colors text-xs font-bold uppercase tracking-[0.12em] group'
               >
                 <FaLinkedin className='text-lg text-[#0A66C2] group-hover:scale-110 transition-transform' />
                 <span>LinkedIn</span>
@@ -288,7 +288,7 @@ const Contact = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             viewport={{ once: true, amount: 0.12 }}
-            className='lg:col-span-7 rounded-sm border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-dark-100/70 p-5 sm:p-10'
+            className='lg:col-span-7 rounded-none border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-dark-100/70 p-5 sm:p-10'
           >
             <div className='mb-6 pb-5 border-b border-slate-200 dark:border-white/10'>
               <h3 className='font-display font-normal uppercase text-2xl tracking-[0.04em] text-slate-900 dark:text-white'>
@@ -324,7 +324,7 @@ const Contact = () => {
                     id='name'
                     required
                     placeholder='e.g. S U Dinal'
-                    className='w-full bg-white dark:bg-dark-200/90 border border-slate-300 dark:border-white/15 rounded-xs px-4 py-3.5 outline-none text-slate-900 dark:text-white focus:border-purple focus:ring-1 focus:ring-purple transition-all text-base sm:text-sm'
+                    className='w-full bg-white dark:bg-dark-200/90 border border-slate-300 dark:border-white/15 rounded-none px-4 py-3.5 outline-none text-slate-900 dark:text-white focus:border-purple focus:ring-1 focus:ring-purple transition-all text-base sm:text-sm'
                   />
                 </div>
 
@@ -341,7 +341,7 @@ const Contact = () => {
                     id='email'
                     required
                     placeholder='e.g. dinal@example.com'
-                    className='w-full bg-white dark:bg-dark-200/90 border border-slate-300 dark:border-white/15 rounded-xs px-4 py-3.5 outline-none text-slate-900 dark:text-white focus:border-purple focus:ring-1 focus:ring-purple transition-all text-base sm:text-sm'
+                    className='w-full bg-white dark:bg-dark-200/90 border border-slate-300 dark:border-white/15 rounded-none px-4 py-3.5 outline-none text-slate-900 dark:text-white focus:border-purple focus:ring-1 focus:ring-purple transition-all text-base sm:text-sm'
                   />
                 </div>
               </div>
@@ -359,18 +359,18 @@ const Contact = () => {
                   id='message'
                   required
                   placeholder='Write your project requirements, internship opportunity, or inquiry here...'
-                  className='w-full bg-white dark:bg-dark-200/90 border border-slate-300 dark:border-white/15 rounded-xs px-4 py-3.5 outline-none resize-none text-slate-900 dark:text-white focus:border-purple focus:ring-1 focus:ring-purple transition-all text-base sm:text-sm'
+                  className='w-full bg-white dark:bg-dark-200/90 border border-slate-300 dark:border-white/15 rounded-none px-4 py-3.5 outline-none resize-none text-slate-900 dark:text-white focus:border-purple focus:ring-1 focus:ring-purple transition-all text-base sm:text-sm'
                 />
               </div>
 
               {/* Status Banner */}
               {status === 'success' && (
-                <div className='p-4 bg-emerald-500/15 border border-emerald-500/30 rounded-xs text-emerald-500 dark:text-emerald-400 text-xs sm:text-sm font-medium flex items-center gap-2'>
+                <div className='p-4 bg-emerald-500/15 border border-emerald-500/30 rounded-none text-emerald-500 dark:text-emerald-400 text-xs sm:text-sm font-medium flex items-center gap-2'>
                   <FaCheck /> Message sent successfully! I&apos;ll get back to you soon.
                 </div>
               )}
               {status === 'error' && (
-                <div className='p-4 bg-rose-500/15 border border-rose-500/30 rounded-xs text-rose-500 dark:text-rose-400 text-xs sm:text-sm font-medium'>
+                <div className='p-4 bg-rose-500/15 border border-rose-500/30 rounded-none text-rose-500 dark:text-rose-400 text-xs sm:text-sm font-medium'>
                   {errorMsg || 'Something went wrong while sending. Please try again.'}
                 </div>
               )}
@@ -378,7 +378,7 @@ const Contact = () => {
               <button
                 type='submit'
                 disabled={status === 'sending'}
-                className='w-full bg-linear-to-r from-purple to-pink text-white font-bold text-xs uppercase tracking-[0.16em] px-6 py-4 rounded-xs shadow-lg shadow-purple/25 hover:shadow-purple/45 hover:brightness-110 transition duration-300 flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60'
+                className='w-full bg-linear-to-r from-purple to-pink text-white font-bold text-xs uppercase tracking-[0.16em] px-6 py-4 rounded-none shadow-lg shadow-purple/25 hover:shadow-purple/45 hover:brightness-110 transition duration-300 flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60'
               >
                 <FaPaperPlane className='text-xs' />
                 <span>{status === 'sending' ? 'Sending Message...' : 'Send Message'}</span>

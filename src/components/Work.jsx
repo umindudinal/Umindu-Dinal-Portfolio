@@ -54,7 +54,7 @@ const Work = () => {
                     {formattedIndex}
                   </span>
                   <div className='space-y-1.5 pt-0.5'>
-                    <span className='inline-block px-2.5 py-1 bg-purple/10 text-purple rounded-xs text-[10px] font-bold uppercase tracking-[0.14em] border border-purple/30'>
+                    <span className='inline-block px-2.5 py-1 bg-purple/10 text-purple rounded-none text-[10px] font-bold uppercase tracking-[0.14em] border border-purple/30'>
                       {item.duration}
                     </span>
                     {item.location && (
@@ -98,7 +98,7 @@ const Work = () => {
                       {item.skills.map((skillTag, idx) => (
                         <span
                           key={idx}
-                          className='px-2.5 py-1 rounded-xs border border-slate-300 dark:border-white/12 bg-white/60 dark:bg-white/2 text-[10px] font-semibold uppercase tracking-widest text-slate-600 dark:text-gray-300'
+                          className='px-2.5 py-1 rounded-none border border-slate-300 dark:border-white/12 bg-white/60 dark:bg-white/2 text-[10px] font-semibold uppercase tracking-widest text-slate-600 dark:text-gray-300'
                         >
                           {skillTag}
                         </span>

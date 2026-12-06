@@ -40,7 +40,7 @@ const ProjectDetails = () => {
         </p>
         <Link
           to='/'
-          className='inline-flex items-center gap-2.5 px-6 py-3.5 bg-linear-to-r from-purple to-pink text-white text-xs font-bold uppercase tracking-[0.15em] rounded-xs hover:brightness-110 transition'
+          className='inline-flex items-center gap-2.5 px-6 py-3.5 bg-linear-to-r from-purple to-pink text-white text-xs font-bold uppercase tracking-[0.15em] rounded-none hover:brightness-110 transition'
         >
           <FaArrowLeft className='text-[11px]' /> Back to Home
         </Link>
@@ -166,7 +166,7 @@ const ProjectDetails = () => {
                     href={project.demo}
                     target='_blank'
                     rel='noopener noreferrer'
-                    className='px-6 py-3.5 bg-linear-to-r from-purple to-pink rounded-xs font-bold text-[11px] sm:text-xs tracking-[0.15em] uppercase text-white shadow-lg shadow-purple/25 hover:brightness-110 transition inline-flex items-center gap-2.5'
+                    className='px-6 py-3.5 bg-linear-to-r from-purple to-pink rounded-none font-bold text-[11px] sm:text-xs tracking-[0.15em] uppercase text-white shadow-lg shadow-purple/25 hover:brightness-110 transition inline-flex items-center gap-2.5'
                   >
                     <span>Live Demo</span>
                     <FaExternalLinkAlt className='text-[11px]' />
@@ -178,7 +178,7 @@ const ProjectDetails = () => {
                     href={project.code}
                     target='_blank'
                     rel='noopener noreferrer'
-                    className='px-6 py-3.5 rounded-xs border border-slate-300 dark:border-white/25 hover:border-purple dark:hover:border-purple bg-white/60 dark:bg-dark-200/60 backdrop-blur-sm font-bold text-[11px] sm:text-xs tracking-[0.15em] uppercase text-slate-900 dark:text-white hover:text-purple dark:hover:text-purple transition inline-flex items-center gap-2.5'
+                    className='px-6 py-3.5 rounded-none border border-slate-300 dark:border-white/25 hover:border-purple dark:hover:border-purple bg-white/60 dark:bg-dark-200/60 backdrop-blur-sm font-bold text-[11px] sm:text-xs tracking-[0.15em] uppercase text-slate-900 dark:text-white hover:text-purple dark:hover:text-purple transition inline-flex items-center gap-2.5'
                   >
                     <FaGithub className='text-sm' />
                     <span>Source Code</span>
@@ -195,7 +195,7 @@ const ProjectDetails = () => {
             transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className='lg:col-span-6 order-first lg:order-0'
           >
-            <div className='relative rounded-sm overflow-hidden border border-slate-200 dark:border-white/12 bg-dark-200 shadow-2xl shadow-black/30'>
+            <div className='relative rounded-none overflow-hidden border border-slate-200 dark:border-white/12 bg-dark-200 shadow-2xl shadow-black/30'>
               <img
                 src={project.image}
                 alt={project.title}
@@ -305,7 +305,7 @@ const ProjectDetails = () => {
                 {project.tech.map((t, idx) => (
                   <span
                     key={idx}
-                    className='px-3.5 py-1.5 rounded-xs border border-slate-300 dark:border-white/15 bg-white/60 dark:bg-white/2 text-[11px] font-semibold uppercase tracking-[0.11em] text-slate-700 dark:text-gray-200'
+                    className='px-3.5 py-1.5 rounded-none border border-slate-300 dark:border-white/15 bg-white/60 dark:bg-white/2 text-[11px] font-semibold uppercase tracking-[0.11em] text-slate-700 dark:text-gray-200'
                   >
                     {t}
                   </span>
@@ -320,7 +320,7 @@ const ProjectDetails = () => {
         <div className='pt-8 sm:pt-10 border-t border-slate-200 dark:border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6'>
           <Link
             to={`/project/${prevProject.id}`}
-            className='group flex items-center gap-4 p-4 sm:p-0 sm:py-3 rounded-sm sm:rounded-none border border-slate-200 dark:border-white/10 sm:border-0'
+            className='group flex items-center gap-4 p-4 sm:p-0 sm:py-3 rounded-none border border-slate-200 dark:border-white/10 sm:border-0'
           >
             <FaArrowLeft className='text-slate-400 group-hover:text-purple group-hover:-translate-x-1 transition-all shrink-0' />
             <div className='min-w-0'>
@@ -335,7 +335,7 @@ const ProjectDetails = () => {
 
           <Link
             to={`/project/${nextProject.id}`}
-            className='group flex items-center justify-end gap-4 p-4 sm:p-0 sm:py-3 rounded-sm sm:rounded-none border border-slate-200 dark:border-white/10 sm:border-0 text-right'
+            className='group flex items-center justify-end gap-4 p-4 sm:p-0 sm:py-3 rounded-none border border-slate-200 dark:border-white/10 sm:border-0 text-right'
           >
             <div className='min-w-0'>
               <p className='text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-gray-400'>
