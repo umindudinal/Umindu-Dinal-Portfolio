@@ -16,6 +16,7 @@ import {
 
 import profileImg from '../assets/profile.avif';
 import aboutProfile from '../assets/aboutprofile.avif';
+import heroProfileImg from '../assets/Formal Portrait with Striped Tie.png';
 import projectImg1 from '../assets/project1.avif';
 import projectImg2 from '../assets/project2.avif';
 import projectImg3 from '../assets/project3.avif';
@@ -34,6 +35,7 @@ import logo from '../assets/logo.avif';
 export const assets = {
   profileImg,
   aboutProfile,
+  heroProfile: heroProfileImg,
   logo,
 };
 
@@ -77,13 +79,13 @@ export const skills = [
     title: 'Frontend & Mobile',
     icon: FaReact,
     description: 'Crafting responsive user interfaces, cross-platform mobile apps, and client-side web routing.',
-    tags: ['React 19', 'Flutter', 'Tailwind CSS 4', 'React Router 7', 'Vite 7', 'Framer Motion', 'HTML5/CSS3']
+    tags: ['React 19', 'Flutter', 'Tailwind CSS 4', 'React Router 7', 'Vite 7', 'Framer Motion', 'HTML5', 'CSS3']
   },
   {
     title: 'Desktop & Systems',
     icon: FaShieldAlt,
     description: 'Developing desktop applications with GUI frameworks, database integration, and embedded microcontroller automation.',
-    tags: ['Java Swing', 'Windows Forms', '.NET Framework', 'CustomTkinter', 'ATmega32 & AVR', 'Proteus Simulation']
+    tags: ['Java Swing', 'Windows Forms', '.NET Framework', 'CustomTkinter']
   },
   {
     title: 'Backend & Frameworks',
@@ -101,7 +103,7 @@ export const skills = [
     title: 'AI, Tools & Engineering',
     icon: FaTools,
     description: 'Computer vision detection models, OCR, deep learning, GIS mapping, API testing, and build management.',
-    tags: ['YOLOv8', 'OpenCV & EasyOCR', 'TensorFlow / Keras', 'Leaflet & GIS', 'Apache Maven', 'Streamlit', 'Postman', 'Git & GitHub']
+    tags: ['YOLOv8', 'OpenCV & EasyOCR', 'TensorFlow / Keras', 'Leaflet & GIS', 'Apache Maven', 'Streamlit', 'Postman', 'Git & GitHub', 'ATmega32 & Proteus']
   }
 ];
 
@@ -735,11 +737,22 @@ export const workData = [
     color: "purple"
   },
   {
+    role: "Diploma in Information Technology",
+    company: "IMBS Green Campus — Faculty of Information Technology",
+    url: "https://imbscampus.ac.lk/faculty-of-information-technology/",
+    duration: "2024 - 2025",
+    category: "Education",
+    location: "Sri Lanka",
+    description: "Completed practical and theoretical training in Programming Fundamentals, Object-Oriented Programming, Web Engineering, Database Management, Software Engineering, Computer Networking, and Artificial Intelligence.",
+    skills: ["OOP Concepts", "Web Engineering", "Database Management", "Software Engineering", "Networking", "AI Fundamentals"],
+    color: "purple"
+  },
+  {
     role: "AI & Full-Stack Mobile & Web Developer",
-    company: "Freelance & Independent Engineering Projects",
+    company: "Independent & Academic Engineering Projects",
     duration: "2025 - Present",
-    category: "Experience",
-    location: "Remote / Independent",
+    category: "Academic & Self-Driven",
+    location: "Independent / ITUM",
     description: "Architecting intelligent mobile & web applications, deep learning computer vision systems, and modern user interfaces.",
     achievements: [
       "Engineered Ape Bass (Home Services Marketplace Mobile App) using Flutter, Dart, REST APIs, and Firebase Cloud Messaging",
@@ -754,7 +767,7 @@ export const workData = [
     role: "Backend & Systems Software Developer",
     company: "Academic & Systems Development Projects",
     duration: "2024 - 2025",
-    category: "Experience",
+    category: "Academic & Self-Driven",
     location: "University & Independent Projects",
     description: "Developing scalable RESTful APIs, relational database systems, desktop management software, and embedded automation controllers.",
     achievements: [
@@ -769,24 +782,19 @@ export const workData = [
 ];
 
 export const heroStats = [
-  { 
-    label: 'Projects Built', 
-    value: `${projects.length}+`, 
-    icon: FaRocket 
+  {
+    value: '2nd',
+    label: 'Year of NDT in Information Tech',
+    icon: FaGraduationCap,
   },
-  { 
-    label: 'Technologies', 
-    value: `${new Set([...skills.flatMap(s => s.tags), ...projects.flatMap(p => p.tech || [])]).size}+`, 
-    icon: FaCode 
+  {
+    value: `${projects.length}+`,
+    label: 'Projects Built',
+    icon: FaRocket,
   },
-  { 
-    label: 'Education', 
-    value: 'ITUM', 
-    icon: FaGraduationCap 
-  },
-  { 
-    label: 'Code Quality', 
-    value: '100%', 
-    icon: FaShieldAlt 
+  {
+    value: `${new Set(skills.flatMap(s => s.tags)).size}+`,
+    label: 'Technologies & Tools',
+    icon: FaCode,
   },
 ];

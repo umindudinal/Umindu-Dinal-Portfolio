@@ -1,5 +1,6 @@
 import React from 'react'
 import { Route, Routes } from 'react-router-dom'
+import { MotionConfig } from 'framer-motion'
 import Home from './pages/Home'
 import ProjectDetails from './pages/ProjectDetails'
 import Navbar from './components/Navbar'
@@ -8,7 +9,7 @@ import ScrollToTop from './components/ScrollToTop'
 
 const App = () => {
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <ScrollToTop />
       <div>
         <Navbar />
@@ -18,7 +19,7 @@ const App = () => {
         </Routes>
         <Footer />
       </div>
-    </>
+    </MotionConfig>
   )
 }
 

@@ -1,219 +1,168 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import { motion } from 'framer-motion'
 import { assets, heroStats } from '../assets/assets'
-import { FaArrowRight, FaDownload, FaReact, FaServer, FaCode, FaGithub, FaLinkedin, FaMicrochip } from 'react-icons/fa'
+import { FaArrowRight, FaMapMarkerAlt } from 'react-icons/fa'
 
-const titles = [
-  "Mobile App Developer",
-  "Systems Developer",
-  "Full-Stack Developer",
-  "Machine Learning Engineer",
-  "AI Engineer",
-  "API Cloud Engineer"
+const internshipRoles = [
+  'Software Engineering',
+  'Full-Stack Web',
+  'Mobile Apps',
+  'AI & IoT Systems',
 ];
 
 const Hero = () => {
-  const [text, setText] = useState("");
-  const [index, setIndex] = useState(0);
-  const [subIndex, setSubIndex] = useState(0);
-  const [deleting, setDeleting] = useState(false);
-
-  useEffect(() => {
-    const current = titles[index % titles.length];
-
-    const timeout = setTimeout(() => {
-      if (!deleting) {
-        setSubIndex((v) => v + 1);
-        if (subIndex >= current.length) {
-          setDeleting(true);
-        }
-      } else {
-        setSubIndex((v) => v - 1);
-        if (subIndex <= 0) {
-          setDeleting(false);
-          setIndex((v) => (v + 1) % titles.length);
-        }
-      }
-      setText(current.substring(0, subIndex));
-    }, deleting ? 35 : 75);
-
-    return () => clearTimeout(timeout);
-  }, [subIndex, deleting, index]);
-
   return (
-    <section 
+    <section
       id='home'
-      className='min-h-screen flex items-center pt-28 pb-16 lg:pt-32 lg:pb-20 bg-radial-glow relative overflow-hidden'
+      className='relative pt-20 sm:pt-28 lg:pt-28 pb-8 sm:pb-10 bg-dark-100 overflow-hidden'
     >
-      {/* Background Ambient Glows */}
-      <div className="absolute top-1/4 left-1/10 w-96 h-96 bg-purple/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/10 w-96 h-96 bg-pink/15 rounded-full blur-3xl pointer-events-none" />
+      {/* Ambient Radial Spotlight Behind Portrait */}
+      <div
+        aria-hidden="true"
+        className="hero-spotlight absolute inset-0 pointer-events-none"
+      />
 
-      <div className='container mx-auto px-6 max-w-6xl relative z-10'>
-        <div className='flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-12 w-full'>
-          
-          {/* Left Content Column */}
-          <motion.div 
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7 }}
-            className='lg:w-7/12 text-left'
+      {/* Main Content Area */}
+      <div className='container mx-auto px-4 sm:px-10 lg:px-20 xl:px-24 max-w-360 relative z-10 w-full'>
+
+        {/* Giant PORTFOLIO Background Watermark */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 lg:-top-4 z-0 flex justify-center pointer-events-none select-none overflow-visible px-2"
+        >
+          <motion.span
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: 'easeOut' }}
+            className="font-display font-normal uppercase text-[21vw] sm:text-[21vw] lg:text-[clamp(12rem,22vw,27rem)] leading-[1.06] tracking-[0.01em] py-1 hero-watermark-text whitespace-nowrap"
           >
+            PORTFOLIO
+          </motion.span>
+        </div>
 
-            {/* Main Headline */}
-            <h1 className='text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white mb-4 leading-tight tracking-tight'>
-              Hi, I'm <span className='text-gradient'>Umindu Dinal</span>
-            </h1>
-            
-            {/* Dynamic Typewriter Title */}
-            <div className="min-h-12 mb-5 flex items-center">
-              <h2 className='text-2xl sm:text-3xl font-semibold text-gray-300'>
-                {text}
-                <span className="ml-1 border-r-2 border-purple animate-pulse inline-block h-7"></span>
-              </h2>
-            </div>
+        <div className='grid grid-cols-1 lg:grid-cols-12 items-center lg:items-end gap-6 sm:gap-8 lg:gap-4 relative z-10 w-full pt-8 sm:pt-16 lg:pt-20 xl:pt-24'>
 
-            {/* Introduction Bio */}
-            <p className='text-gray-300 text-base md:text-lg mb-7 max-w-2xl leading-relaxed'>
-              Information Technology Undergraduate at <strong className="text-white">ITUM (University of Moratuwa)</strong>. Specializing in Full-Stack Web Architecture, Spring Boot REST APIs, AI & Computer Vision, Desktop Software, and Embedded IoT Systems.
+          {/* Left Column: Intro, Name, Role, Bio, Location & CTAs */}
+          <motion.div
+            initial={{ opacity: 0, x: -24 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, ease: 'easeOut' }}
+            className='lg:col-span-4 text-left lg:pb-6 xl:pb-8 z-20'
+          >
+            {/* Cursive Greeting */}
+            <p className="font-script font-normal text-[1.9rem] sm:text-[2.5rem] lg:text-[2.65rem] leading-tight text-slate-800 dark:text-white mb-1 sm:mb-1.5 pl-0.5 select-none">
+              Hello, I&apos;m
             </p>
 
-            {/* CTA Buttons & Social Links */}
-            <div className='flex flex-wrap items-center gap-3.5 mb-9 sm:mb-11'>
-              <a 
-                href="#projects" 
-                className='px-6 py-3.5 bg-linear-to-r from-purple to-pink rounded-xl font-semibold text-white shadow-lg shadow-purple/25 hover:shadow-purple/40 hover:scale-102 transition duration-300 flex items-center gap-2 text-sm sm:text-base'
+            {/* Stacked Bold Display Name */}
+            <h1 className='font-display font-normal uppercase text-[3.25rem] sm:text-[4.75rem] lg:text-[5.25rem] xl:text-[6rem] leading-[1.04] tracking-[0.01em] text-slate-900 dark:text-white dark:drop-shadow-[0_6px_24px_rgba(0,0,0,0.5)]'>
+              <span className="block">Umindu</span>
+              <span className="block">Dinal</span>
+            </h1>
+
+            {/* Accent Role Subtitle */}
+            <p className="mt-3.5 sm:mt-4 text-sm sm:text-[17px] font-semibold uppercase tracking-[0.06em] text-purple leading-[1.35]">
+              Full-Stack &amp; Mobile Developer,
+              <br />
+              AI &amp; Systems Engineer
+            </p>
+
+            {/* Concise Bio */}
+            <p className='mt-3 text-gray-300 text-[13px] sm:text-[14px] max-w-sm leading-[1.6]'>
+              IT undergraduate at <strong className="font-semibold text-white">ITUM (University of Moratuwa)</strong> building full-stack web apps, mobile apps, AI vision systems, and embedded IoT solutions.
+            </p>
+
+            {/* Location */}
+            <div className="mt-4 flex items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] text-white">
+              <FaMapMarkerAlt className="text-purple text-sm shrink-0" />
+              <span>Polonnaruwa, Sri Lanka</span>
+            </div>
+
+            {/* Crisp Action Buttons */}
+            <div className='mt-6 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3'>
+              <a
+                href="#projects"
+                className='px-4 sm:px-6 py-3.5 bg-linear-to-r from-purple to-pink rounded-xs font-bold text-[10px] sm:text-xs tracking-[0.12em] sm:tracking-[0.14em] uppercase text-white shadow-lg shadow-purple/25 hover:shadow-purple/45 hover:brightness-110 transition duration-300 inline-flex items-center justify-center gap-2'
               >
-                <span>Explore My Work</span>
-                <FaArrowRight className='text-sm' />
+                <span>View Projects</span>
+                <FaArrowRight className='text-[10px] sm:text-[11px]' />
               </a>
 
-              <a 
-                href="/cv.pdf" 
+              <a
+                href="/cv.pdf"
                 download="Umindu_Dinal_CV.pdf"
-                className='px-6 py-3.5 glass-panel border-purple/30 rounded-xl font-semibold text-white hover:border-purple/60 hover:bg-purple/20 transition duration-300 flex items-center gap-2 text-sm sm:text-base group'
+                className='px-4 sm:px-6 py-3.5 rounded-xs border border-slate-300 dark:border-white/25 hover:border-purple dark:hover:border-purple bg-white/60 dark:bg-dark-100/50 backdrop-blur-sm font-bold text-[10px] sm:text-xs tracking-[0.12em] sm:tracking-[0.14em] uppercase text-slate-900 dark:text-white hover:text-purple dark:hover:text-purple transition duration-300 inline-flex items-center justify-center'
                 title="Download CV"
               >
-                <FaDownload className='text-purple group-hover:translate-y-0.5 transition-transform' />
-                <span>Download CV</span>
+                Download CV
               </a>
-
-              <a 
-                href="#contact" 
-                className='px-6 py-3.5 glass-panel rounded-xl font-semibold text-gray-200 hover:text-white hover:border-purple/50 hover:bg-dark-300 transition duration-300 text-sm sm:text-base'
-              >
-                Contact Me
-              </a>
-
-              <div className="flex items-center gap-2.5 sm:ml-2">
-                <a 
-                  href="https://github.com/umindudinal" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="w-11 h-11 rounded-xl glass-panel flex items-center justify-center text-gray-300 hover:text-purple hover:border-purple/40 transition duration-300 text-xl"
-                  title="GitHub"
-                >
-                  <FaGithub />
-                </a>
-                <a 
-                  href="https://www.linkedin.com/in/umindu-dinal-212688375/" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="w-11 h-11 rounded-xl glass-panel flex items-center justify-center text-gray-300 hover:text-purple hover:border-purple/40 transition duration-300 text-xl"
-                  title="LinkedIn"
-                >
-                  <FaLinkedin />
-                </a>
-              </div>
             </div>
-
-            {/* Stats Counter Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 max-w-xl">
-              {heroStats.map((stat, idx) => {
-                const IconComponent = stat.icon;
-                return (
-                  <div key={idx} className="glass-panel p-3.5 sm:p-4 rounded-xl border-dark-400/50">
-                    <div className="flex items-center gap-2 mb-1">
-                      <IconComponent className="text-purple text-sm" />
-                      <span className="text-xl md:text-2xl font-bold text-white">{stat.value}</span>
-                    </div>
-                    <p className="text-xs text-gray-400 font-medium">{stat.label}</p>
-                  </div>
-                );
-              })}
-            </div>
-
           </motion.div>
 
-          {/* Right Profile Column with Animated Floating Badges */}
-          <motion.div 
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className='lg:w-5/12 flex justify-center relative'
+          {/* Center Column: Centered Transparent Portrait Overlapping PORTFOLIO */}
+          <motion.div
+            initial={{ opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.12, ease: 'easeOut' }}
+            className='lg:col-span-4 flex justify-center items-end self-end relative z-10 order-first lg:order-0'
           >
-            <div className='relative w-72 h-72 sm:w-84 sm:h-84 lg:w-96 lg:h-96'>
-              
-              {/* Outer Glow Ring */}
-              <div className="absolute inset-0 rounded-full bg-linear-to-tr from-purple via-pink to-blue blur-2xl opacity-30 animate-pulse"></div>
+            <img
+              src={assets.heroProfile}
+              alt="Umindu Dinal"
+              className="w-66 sm:w-100 lg:w-125 xl:w-145 max-w-none h-auto object-contain object-bottom select-none pointer-events-none"
+              style={{
+                maskImage: 'linear-gradient(to bottom, black 74%, transparent 99%)',
+                WebkitMaskImage: 'linear-gradient(to bottom, black 74%, transparent 99%)',
+              }}
+            />
+          </motion.div>
 
-              {/* Profile Image Frame */}
-              <motion.div 
-                animate={{ y: [0, -12, 0] }}
-                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                className="relative rounded-3xl overflow-hidden border-2 border-purple/30 shadow-2xl p-2 bg-dark-200"
-              >
-                <img 
-                  src={assets.profileImg} 
-                  alt="Umindu Dinal Profile" 
-                  className="w-full h-full object-cover rounded-2xl" 
-                />
-              </motion.div>
-
-              {/* Floating Badge 1: React 19 */}
-              <motion.div 
-                animate={{ y: [-8, 8, -8] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -top-3 -left-3 sm:-top-4 sm:-left-4 glass-panel px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-2xl flex items-center gap-2.5 shadow-xl border-purple/30 z-20"
-              >
-                <FaReact className="text-cyan text-xl animate-spin-slow" />
-                <div>
-                  <p className="text-xs font-bold text-white">React 19 & Tailwind 4</p>
-                  <p className="text-[10px] text-gray-400">Frontend Stack</p>
-                </div>
-              </motion.div>
-
-              {/* Floating Badge 2: SpringBoot */}
-              <motion.div 
-                animate={{ y: [8, -8, 8] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -bottom-3 -right-3 sm:-bottom-4 sm:-right-4 glass-panel px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-2xl flex items-center gap-2.5 shadow-xl border-emerald-500/30 z-20"
-              >
-                <FaServer className="text-emerald-400 text-lg" />
-                <div>
-                  <p className="text-xs font-bold text-white">SpringBoot 3 & Java 21</p>
-                  <p className="text-[10px] text-gray-400">Backend REST API</p>
-                </div>
-              </motion.div>
-
-              {/* Floating Badge 3: AI & Embedded IoT */}
-              <motion.div 
-                animate={{ y: [-6, 6, -6] }}
-                transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute bottom-8 -left-4 sm:bottom-10 sm:-left-6 glass-panel px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-2xl flex items-center gap-2 shadow-xl border-purple/30 z-20"
-              >
-                <FaMicrochip className="text-purple text-base" />
-                <div>
-                  <p className="text-xs font-bold text-white">AI Vision & Embedded IoT</p>
-                  <p className="text-[10px] text-gray-400">YOLOv8, OpenCV & ATmega32</p>
-                </div>
-              </motion.div>
-
+          {/* Right Column: Stacked Stats */}
+          <motion.div
+            initial={{ opacity: 0, x: 24 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, delay: 0.2, ease: 'easeOut' }}
+            className='lg:col-span-4 lg:pb-12 xl:pb-16 z-20 flex lg:justify-end'
+          >
+            <div className="w-full lg:max-w-72.5">
+              {/* 3 Vertical Stat Rows */}
+              <div className="divide-y divide-slate-200 dark:divide-white/10">
+                {heroStats.map((stat, idx) => (
+                  <div key={idx} className="py-4 first:pt-0 last:pb-0 flex items-center gap-5">
+                    <span className="font-display font-normal text-[2.5rem] sm:text-[2.75rem] lg:text-[3rem] leading-none text-gradient w-24 shrink-0 tracking-[0.02em]">
+                      {stat.value}
+                    </span>
+                    <span className="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.12em] text-gray-400 leading-[1.45]">
+                      {stat.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
           </motion.div>
 
         </div>
       </div>
+
+      {/* Bottom Open-to-Internships Role Pills Bar */}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.3, ease: 'easeOut' }}
+        className="relative z-20 container mx-auto px-4 sm:px-10 lg:px-20 xl:px-24 max-w-360 pt-7 sm:pt-8 flex flex-wrap items-center justify-center gap-2 sm:gap-3"
+      >
+        <span className="w-full sm:w-auto text-center sm:text-left text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-purple sm:mr-1 mb-0.5 sm:mb-0">
+          Open to Internships in
+        </span>
+        {internshipRoles.map((role) => (
+          <span
+            key={role}
+            className="px-3.5 sm:px-4 py-1.5 rounded-full border border-slate-300 dark:border-white/15 bg-white/70 dark:bg-dark-200/80 backdrop-blur-sm text-[11px] sm:text-xs font-medium text-slate-700 dark:text-gray-200 hover:border-purple/50 transition-colors"
+          >
+            {role}
+          </span>
+        ))}
+      </motion.div>
     </section>
   )
 }

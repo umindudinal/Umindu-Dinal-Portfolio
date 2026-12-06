@@ -1,11 +1,11 @@
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { 
-  FaReact, 
-  FaJava, 
+import {
+  FaReact,
+  FaJava,
   FaPython,
-  FaJs, 
-  FaGitAlt, 
+  FaJs,
+  FaGitAlt,
   FaBrain,
   FaMicrochip,
   FaPhp,
@@ -19,11 +19,11 @@ import {
   FaFileCode,
   FaPlug
 } from 'react-icons/fa'
-import { 
-  SiSpringboot, 
-  SiTailwindcss, 
-  SiMysql, 
-  SiDotnet, 
+import {
+  SiSpringboot,
+  SiTailwindcss,
+  SiMysql,
+  SiDotnet,
   SiFlutter,
   SiDart,
   SiTensorflow,
@@ -85,10 +85,10 @@ const techStack = [
   { name: 'Supabase', category: 'Databases', icon: SiSupabase, color: 'text-emerald-400', level: 'Cloud DB' },
   { name: 'MS SQL Server', category: 'Databases', icon: FaDatabase, color: 'text-red-400', level: 'RDBMS' },
   { name: 'SQLite', category: 'Databases', icon: SiSqlite, color: 'text-blue-300', level: 'Embedded DB' },
-  { name: 'File Persistence', category: 'Databases', icon: FaFileCode, color: 'text-violet-400', level: 'File Storage' },
+  { name: 'File Persistence', category: 'Databases', icon: FaFileCode, color: 'text-purple', level: 'File Storage' },
 
   // AI, Tools & Embedded (9)
-  { name: 'YOLOv8', category: 'Tools & ML', icon: FaBrain, color: 'text-pink-400', level: 'Vision ML' },
+  { name: 'YOLOv8', category: 'Tools & ML', icon: FaBrain, color: 'text-purple', level: 'Vision ML' },
   { name: 'TensorFlow / Keras', category: 'Tools & ML', icon: SiTensorflow, color: 'text-orange-500', level: 'Deep Learning' },
   { name: 'Leaflet & GIS', category: 'Tools & ML', icon: SiLeaflet, color: 'text-emerald-400', level: 'GIS Mapping' },
   { name: 'Apache Maven', category: 'Tools & ML', icon: SiApachemaven, color: 'text-rose-400', level: 'Build Tool' },
@@ -108,79 +108,191 @@ const categories = [
   { id: 'Tools & ML', label: 'AI, Tools & IoT' },
 ];
 
-const Skills = () => {
-  const [activeCategory, setActiveCategory] = useState('Languages')
+const gridVariants = {
+  enter: (dir) => ({
+    opacity: 0,
+    x: dir >= 0 ? 18 : -18,
+  }),
+  center: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 0.18,
+      ease: [0.22, 1, 0.36, 1],
+      staggerChildren: 0.02,
+    },
+  },
+  exit: (dir) => ({
+    opacity: 0,
+    x: dir >= 0 ? -14 : 14,
+    transition: {
+      duration: 0.1,
+      ease: [0.4, 0, 1, 1],
+    },
+  }),
+};
 
-  const filteredTech = techStack.filter(item => item.category === activeCategory)
+const cardVariants = {
+  enter: {
+    opacity: 0,
+    y: 10,
+    scale: 0.97,
+  },
+  center: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      duration: 0.18,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+  exit: {
+    opacity: 0,
+    scale: 0.97,
+    transition: { duration: 0.08 },
+  },
+};
+
+const Skills = () => {
+  const [activeCategory, setActiveCategory] = useState('Languages');
+  const [direction, setDirection] = useState(1);
+
+  const handleCategoryChange = (nextId) => {
+    if (nextId === activeCategory) return;
+    const prevIdx = categories.findIndex((c) => c.id === activeCategory);
+    const nextIdx = categories.findIndex((c) => c.id === nextId);
+    setDirection(nextIdx >= prevIdx ? 1 : -1);
+    setActiveCategory(nextId);
+  };
+
+  const filteredTech = techStack.filter((item) => item.category === activeCategory);
 
   return (
-    <section 
+    <section
       id='skills'
-      className='py-20 lg:py-24 bg-dark-100 relative'
+      className='py-14 sm:py-20 lg:py-28 bg-dark-100 relative overflow-hidden'
     >
-      <div className='container mx-auto px-6 max-w-6xl relative z-10'>
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-          <h2 className='text-3xl sm:text-4xl font-extrabold text-white mb-4'>
-            Skills & <span className='text-gradient'>Technologies</span>
-          </h2>
-          <p className='text-gray-400 text-base sm:text-lg leading-relaxed'>
-            A comprehensive, interactive showcase of programming languages, frameworks, desktop software, databases, AI models, and engineering tools derived directly from my real-world projects.
-          </p>
-        </div>
+      {/* Subtle Crimson Ambient Glow */}
+      <div
+        aria-hidden='true'
+        className='absolute top-1/2 right-0 w-96 h-96 bg-purple/6 rounded-full blur-3xl pointer-events-none'
+      />
 
-        {/* Category Filter Pills */}
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-14 max-w-4xl mx-auto">
+      <div className='container mx-auto px-4 sm:px-10 lg:px-20 xl:px-24 max-w-360 relative z-10'>
+
+        {/* Editorial Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: true, amount: 0.25 }}
+          className='flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-7 sm:mb-8'
+        >
+          <h2 className='font-display font-normal uppercase text-[1.7rem] sm:text-3xl tracking-[0.04em] text-slate-900 dark:text-white shrink-0'>
+            Skills &amp; <span className='text-gradient'>Technologies</span>
+          </h2>
+
+          <div
+            aria-hidden='true'
+            className='hidden sm:block flex-1 h-px bg-slate-200 dark:bg-white/10'
+          />
+
+          <span className='text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-gray-400 shrink-0'>
+            {techStack.length} Core Technologies
+          </span>
+        </motion.div>
+
+        {/* Minimal Editorial Category Filter Tabs (Horizontal swipe on mobile) */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: true, amount: 0.25 }}
+          className='flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap sm:overflow-visible items-center gap-x-2 sm:gap-x-5 gap-y-2 border-b border-slate-200 dark:border-white/10 mb-8 sm:mb-12'
+        >
           {categories.map((cat) => {
             const isActive = activeCategory === cat.id;
             return (
               <button
                 key={cat.id}
-                onClick={() => setActiveCategory(cat.id)}
-                className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer ${
-                  isActive 
-                    ? 'bg-linear-to-r from-purple to-pink text-white shadow-lg shadow-purple/25 scale-105' 
-                    : 'glass-panel text-gray-300 hover:text-white hover:border-purple/40'
+                type='button'
+                onClick={() => handleCategoryChange(cat.id)}
+                className={`relative shrink-0 whitespace-nowrap px-2.5 pb-3 pt-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] sm:tracking-[0.15em] transition-colors duration-300 cursor-pointer ${
+                  isActive
+                    ? 'text-slate-900 dark:text-white'
+                    : 'text-slate-500 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
-                {cat.label}
+                {isActive && (
+                  <motion.span
+                    layoutId='activeSkillGlow'
+                    transition={{ type: 'spring', stiffness: 520, damping: 35 }}
+                    className='absolute inset-x-0 top-0 bottom-0.5 rounded-t-xs bg-purple/8 dark:bg-purple/10 -z-10'
+                  />
+                )}
+                <span className='relative z-10'>{cat.label}</span>
+                {isActive && (
+                  <motion.span
+                    layoutId='activeSkillCategory'
+                    transition={{ type: 'spring', stiffness: 520, damping: 35 }}
+                    className='absolute left-0 -bottom-px w-full h-0.5 bg-linear-to-r from-purple to-pink'
+                  />
+                )}
               </button>
             );
           })}
-        </div>
+        </motion.div>
 
-        {/* Interactive Technology Cards Grid */}
-        <motion.div 
-          layout
-          className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 max-w-6xl mx-auto min-h-55'
+        {/* Sharp Editorial Technology Grid with Directional Slide & Cascade */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: true, amount: 0.1 }}
+          className='min-h-52 overflow-hidden'
         >
-          <AnimatePresence mode='popLayout'>
-            {filteredTech.map((tech) => {
-              const IconComp = tech.icon;
-              return (
-                <motion.div
-                  key={tech.name}
-                  layout
-                  initial={{ opacity: 0, scale: 0.85 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.85 }}
-                  transition={{ duration: 0.25 }}
-                  whileHover={{ y: -6, scale: 1.04 }}
-                  className='glass-panel rounded-2xl p-5 border-dark-400/50 hover:border-purple/50 transition-all duration-300 flex flex-col items-center justify-center text-center group cursor-pointer relative overflow-hidden'
-                >
-                  <div className={`text-4xl mb-3 ${tech.color} group-hover:scale-110 transition-transform duration-300`}>
-                    <IconComp />
-                  </div>
-                  <h4 className='text-sm font-bold text-white group-hover:text-purple transition-colors mb-1.5'>
-                    {tech.name}
-                  </h4>
-                  <span className='text-[10px] text-gray-400 font-medium px-2 py-0.5 rounded-md bg-dark-300/80 border border-dark-400/40'>
-                    {tech.level}
-                  </span>
-                </motion.div>
-              );
-            })}
+          <AnimatePresence mode='wait' initial={false} custom={direction}>
+            <motion.div
+              key={activeCategory}
+              custom={direction}
+              variants={gridVariants}
+              initial='enter'
+              animate='center'
+              exit='exit'
+              className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4 py-1'
+            >
+              {filteredTech.map((tech, idx) => {
+                const IconComp = tech.icon;
+                const formattedIndex = String(idx + 1).padStart(2, '0');
+                return (
+                  <motion.div
+                    key={tech.name}
+                    variants={cardVariants}
+                    whileHover={{ y: -4 }}
+                    className='rounded-sm border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-dark-200/80 hover:border-purple/50 p-3.5 sm:p-5 transition-colors duration-300 flex flex-col justify-between group cursor-default relative overflow-hidden'
+                  >
+                    <div className='flex items-start justify-between gap-2'>
+                      <div className={`text-2xl sm:text-3xl ${tech.color} group-hover:scale-110 transition-transform duration-300`}>
+                        <IconComp />
+                      </div>
+                      <span className='font-display font-normal text-base sm:text-lg leading-none text-slate-300 dark:text-white/15 group-hover:text-purple/70 transition-colors'>
+                        {formattedIndex}
+                      </span>
+                    </div>
+
+                    <div className='mt-4 sm:mt-5'>
+                      <h3 className='text-xs sm:text-sm font-bold uppercase tracking-[0.04em] text-slate-900 dark:text-white group-hover:text-purple transition-colors line-clamp-1'>
+                        {tech.name}
+                      </h3>
+                      <p className='text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-gray-400 mt-1'>
+                        {tech.level}
+                      </p>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </motion.div>
           </AnimatePresence>
         </motion.div>
 
