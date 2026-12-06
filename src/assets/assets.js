@@ -725,28 +725,25 @@ export const projects = [
 
 export const workData = [
   {
-    role: "NDT in Information Technology",
-    company: "Institute of Technology University of Moratuwa (ITUM)",
+    role: "National Diploma in Technology (NDT) in Information Technology",
+    company: "Institute of Technology, University of Moratuwa (ITUM)",
+    url: "https://itum.mrt.ac.lk/it",
     duration: "2025 - Present",
     category: "Education",
-    location: "Diyagama, Sri Lanka",
-    description: "Specializing in Software Engineering, Web Architecture, Database Systems, Computer Vision, and Embedded Systems.",
-    achievements: [
-      "Comprehensive coursework in Data Structures, Algorithms, OOP (Java & C#), Relational Databases, and Microcontroller Systems",
-      "Hands-on full-stack web development, mobile applications, AI computer vision modeling, and embedded hardware simulation"
-    ],
-    skills: ["Java", "C#", "Python", "SQL", "Software Engineering", "Embedded Systems"],
+    location: "Diyagama, Homagama, Sri Lanka",
+    description: "3-year full-time diploma covering 4 academic semesters and 12 months of industrial training in software engineering, databases, networking, and web development.",
+    skills: ["Software Engineering", "Web & Databases", "Networking", "Industrial Training"],
     color: "purple"
   },
   {
     role: "Diploma in Information Technology",
-    company: "IMBS Green Campus — Faculty of Information Technology",
+    company: "IMBS Green Campus",
     url: "https://imbscampus.ac.lk/faculty-of-information-technology/",
     duration: "2024 - 2025",
     category: "Education",
     location: "Sri Lanka",
-    description: "Completed practical and theoretical training in Programming Fundamentals, Object-Oriented Programming, Web Engineering, Database Management, Software Engineering, Computer Networking, and Artificial Intelligence.",
-    skills: ["OOP Concepts", "Web Engineering", "Database Management", "Software Engineering", "Networking", "AI Fundamentals"],
+    description: "Completed foundational training in programming, OOP, web engineering, database management, networking, and AI.",
+    skills: ["OOP", "Web Engineering", "Databases", "Networking & AI"],
     color: "purple"
   },
   {
